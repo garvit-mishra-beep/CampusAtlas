@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+env/
+.env
+
+# Tests & Coverage
+.coverage
+.pytest_cache/
+htmlcov/
+reports/
+
+# IDEs and System files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
