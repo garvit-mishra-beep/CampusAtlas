@@ -1,6 +1,6 @@
-# Student Learning Machine (SLM)
+# 🎓 Student Learning Machine (SLM) / CampusAtlas
 
-A retrieval-first academic intelligence platform for university students.
+A retrieval-first academic intelligence platform for university students. SLM delivers reliable, citation-backed answers grounded directly in institutional course syllabi, guidelines, and university documents.
 
 > [!IMPORTANT]
 > **THE GOLDEN RULE (Safety Critical):**
@@ -12,27 +12,29 @@ A retrieval-first academic intelligence platform for university students.
 
 ## 🧭 Documentation Index & Map
 
-All project design files are structured under the `docs/` directory.
+All project design specifications are structured under the [docs/](file:///d:/SLM/docs) directory.
 
-- **[System Directory Map (docs/MAP.md)](docs/MAP.md)**: Absolute list of all 45 design specifications.
-- **[Readiness Audit Report (docs/documentation_readiness_audit.md)](docs/documentation_readiness_audit.md)**: Forensic audit status.
-- **[Evaluation Specification (docs/03-engineering/EVALUATION.md)](docs/03-engineering/EVALUATION.md)**: RAG pipeline metrics.
+* 🗺️ **[System Directory Map (docs/MAP.md)](file:///d:/SLM/docs/MAP.md)**: Absolute list of all 45 design specifications.
+* 🔍 **[Readiness Audit Report (docs/documentation_readiness_audit.md)](file:///d:/SLM/docs/documentation_readiness_audit.md)**: Forensic audit status.
+* 🧪 **[Evaluation Specification (docs/03-engineering/EVALUATION.md)](file:///d:/SLM/docs/03-engineering/EVALUATION.md)**: RAG pipeline metrics.
 
 ### Onboarding Reading Paths
-- **New Developer**: [ONBOARDING.md](docs/09-reference/ONBOARDING.md) → [PROJECT_CONTEXT.md](docs/01-product/PROJECT_CONTEXT.md) → [SETUP.md](docs/04-operations/SETUP.md)
-- **Backend Engineer**: [TECH_SPEC.md](docs/02-architecture/TECH_SPEC.md) → [SCHEMA.md](docs/03-engineering/SCHEMA.md) → [API.md](docs/03-engineering/API.md)
-- **Frontend Engineer**: [PRD.md](docs/01-product/PRD.md) → [API.md](docs/03-engineering/API.md) → [CONVENTIONS.md](docs/09-reference/CONVENTIONS.md)
-- **Site Reliability Engineer (SRE)**: [DEPLOYMENT.md](docs/04-operations/DEPLOYMENT.md) → [OBSERVABILITY.md](docs/04-operations/OBSERVABILITY.md) → [INCIDENT_RUNBOOK.md](docs/04-operations/INCIDENT_RUNBOOK.md)
+* 🆕 **New Developer**: [ONBOARDING.md](file:///d:/SLM/docs/09-reference/ONBOARDING.md) ➔ [PROJECT_CONTEXT.md](file:///d:/SLM/docs/01-product/PROJECT_CONTEXT.md) ➔ [SETUP.md](file:///d:/SLM/docs/04-operations/SETUP.md)
+* ⚙️ **Backend Engineer**: [TECH_SPEC.md](file:///d:/SLM/docs/02-architecture/TECH_SPEC.md) ➔ [SCHEMA.md](file:///d:/SLM/docs/03-engineering/SCHEMA.md) ➔ [API.md](file:///d:/SLM/docs/03-engineering/API.md)
+* 🎨 **Frontend Engineer**: [PRD.md](file:///d:/SLM/docs/01-product/PRD.md) ➔ [API.md](file:///d:/SLM/docs/03-engineering/API.md) ➔ [CONVENTIONS.md](file:///d:/SLM/docs/09-reference/CONVENTIONS.md)
+* 🚀 **SRE / DevOps**: [DEPLOYMENT.md](file:///d:/SLM/docs/04-operations/DEPLOYMENT.md) ➔ [OBSERVABILITY.md](file:///d:/SLM/docs/04-operations/OBSERVABILITY.md) ➔ [INCIDENT_RUNBOOK.md](file:///d:/SLM/docs/04-operations/INCIDENT_RUNBOOK.md)
 
 ---
 
 ## 🛠️ Technology Stack
 
-- **Frontend**: Next.js 15 App Router, React 19, TypeScript strict, Tailwind CSS v4, Radix UI primitives.
-- **Backend**: FastAPI (async), Uvicorn.
-- **Databases**: PostgreSQL 16 (metadata), Qdrant (hybrid dense+sparse vector index), Redis (session cache).
-- **Orchestration**: Temporal.io workflows (document ingestion pipeline).
-- **Serving Engine**: vLLM hosting Qwen2.5-14B-Instruct (Primary) and Llama-3.1-8B-Instruct (Entailment checks).
+| Layer | Technology | Version / Details |
+| :--- | :--- | :--- |
+| **Frontend** | Next.js 15 App Router | React 19, TypeScript strict, Tailwind CSS, Radix UI primitives |
+| **Backend** | FastAPI (async) | Python 3.12+, Uvicorn, SQLAlchemy |
+| **Orchestration** | Temporal.io | Asynchronous document ingestion and parsing workflows |
+| **Databases** | PostgreSQL 16 <br> Qdrant <br> Redis | Metadata storage <br> Hybrid dense+sparse vector search <br> Session & payload caching |
+| **Serving & LLMs** | vLLM / LiteLLM | **Primary:** Qwen2.5-14B-Instruct <br>**Entailment Check:** Llama-3.1-8B-Instruct |
 
 ---
 
@@ -41,76 +43,98 @@ All project design files are structured under the `docs/` directory.
 ```text
 SLM/
 ├── backend/            # FastAPI async web server
-│   ├── app/            # API endpoints and Temporal workers
-│   └── tests/          # Pytest suite
-├── frontend/           # Next.js 15 single page app
-├── infrastructure/     # Local docker-compose configurations
+│   ├── app/            # API endpoints, ingestion, retrieval, db models
+│   ├── alembic/        # Relational schema migrations
+│   └── tests/          # Pytest suite (generation, grounding, endpoint verification)
+├── frontend/           # Next.js 15 single page app (React 19, Zustand)
+├── infrastructure/     # Local docker-compose configurations (Postgres, Qdrant, Redis, Temporal)
 ├── docs/               # 10-tier structured documentation system
-│   ├── MAP.md          # Complete documentation directory
+│   ├── MAP.md          # Complete documentation catalog
 │   ├── 00-overview/    # Changelog, FAQ, Glossary
 │   ├── 01-product/     # PRD, Context, Phase-gated Roadmap
-│   ├── 02-architecture/# Tech Spec, Decisions, Topology, Log
-│   ├── 03-engineering/ # Schemas, Prompts, Models, APIs, Eval
+│   ├── 02-architecture/# Tech Spec, Decisions (ADRs), Topology, Archaeology
+│   ├── 03-engineering/ # Schemas, Prompts, Models, APIs, Evaluation
 │   └── 04-operations/ to 09-reference/
 ├── scratch/            # Development helper scripts
-└── README.md           # This index & gateway
+├── tests/              # Additional verification and integration test suites
+└── README.md           # This index & entrypoint
 ```
 
 ---
 
 ## 🚀 Local Development Setup
 
-### 1. Prerequisite Environment Setup
-Ensure Docker Desktop (with docker-compose), Node.js (>=18), and Python (>=3.12) are installed.
+### 1. Prerequisites
+Make sure you have the following installed:
+* [Docker Desktop](https://www.docker.com/products/docker-desktop/) (with Compose v2.20+)
+* [Node.js](https://nodejs.org/) (Version >= 18.0)
+* [Python](https://www.python.org/) (Version >= 3.11)
 
-### 2. Stand Up Infrastructure services
+### 2. Run Infrastructure Services
+Launch all required datastores and services locally using Docker Compose:
 ```bash
 cd infrastructure
 docker compose up -d
 ```
-This launches Postgres (5432), Redis (6379), Qdrant (6333), and Temporal server (7233/8080).
+This spins up:
+* **PostgreSQL** at `localhost:5432`
+* **Redis** at `localhost:6379`
+* **Qdrant** at `localhost:6333` (Web UI at `http://localhost:6333/dashboard`)
+* **Temporal Server** at `localhost:7233` (Web UI at `http://localhost:8080`)
 
 ### 3. Backend Setup
-Copy environment configurations:
-```bash
-cd ../backend
-cp .env.example .env
-```
-Run locally:
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -e ".[dev]"
-uvicorn app.main:app --reload
-```
-Backend health check: `GET http://localhost:8000/health`
+1. Copy the environment variables template:
+   ```bash
+   cd ../backend
+   cp .env.example .env
+   ```
+2. Set up virtual environment and install packages:
+   ```bash
+   python -m venv .venv
+   source .venv/bin/activate       # On Windows: .\.venv\Scripts\activate
+   pip install -e ".[dev]"
+   ```
+3. Run database migrations:
+   ```bash
+   alembic upgrade head
+   ```
+4. Start the FastAPI development server:
+   ```bash
+   uvicorn app.main:app --reload
+   ```
+   Verify health: `curl http://localhost:8000/health` (returns `{"status": "ok"}`)
 
 ### 4. Frontend Setup
-```bash
-cd ../frontend
-npm install
-npm run dev
-```
-Access the application at `http://localhost:3000`.
+1. Install dependencies:
+   ```bash
+   cd ../frontend
+   npm install
+   ```
+2. Start the dev client:
+   ```bash
+   npm run dev
+   ```
+   Open `http://localhost:3000` to interact with the Next.js client.
 
 ---
 
 ## 📡 Core API Endpoints
 
-Full schemas are documented in [API.md](docs/03-engineering/API.md).
+Full API schema descriptions are available in [docs/03-engineering/API.md](file:///d:/SLM/docs/03-engineering/API.md).
 
-- **Upload Document**: `POST /documents/upload`
-  Accepts files (PDF, DOCX, TXT), `department`, and `tier_level` metadata payloads.
-- **Get Document Status**: `GET /documents/{document_id}`
-  Returns processing, indexed, or failed statuses.
-- **Query Stream**: `POST /query`
-  Streams RAG answers containing citations and grounding references.
+* **Upload Document**: `POST /documents/upload`
+  * Accepts files (`PDF`, `DOCX`, `TXT`), along with `department` and `tier_level` metadata.
+* **Get Document Status**: `GET /documents/{document_id}`
+  * Query status (`processing`, `indexed`, `failed`) of document ingestion.
+* **Query RAG**: `POST /query`
+  * Streamed RAG responses with inline citations and sources.
 
 ---
 
-## 🧪 Testing and CI Gates
+## 🧪 Testing & CI Gates
 
-Execute test runner commands:
+Ensure all tests pass before proposing any pull requests or modifications.
+
 ```bash
 # Run backend pytest suite
 cd backend
@@ -120,4 +144,6 @@ pytest -v
 cd ../frontend
 npm test
 ```
-All prompt edits and indexing pipeline updates must pass the evaluations detailed in [EVALUATION.md](docs/03-engineering/EVALUATION.md) before main branch deployment.
+
+> [!NOTE]
+> All prompt updates or retrieval pipeline modifications must pass the evaluation benchmark suite described in [EVALUATION.md](file:///d:/SLM/docs/03-engineering/EVALUATION.md) before merging to `main`.
