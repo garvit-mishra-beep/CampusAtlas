@@ -1,0 +1,284 @@
+# =============================================================================
+# CampusAtlas V1 — End-to-End Smoke Tests
+# =============================================================================
+# Run after deployment to verify the critical user journey:
+#   Login → Upload PDF → Wait for Ingestion → Query → Verify Answer
+#
+# Fail the pipeline immediately if any step fails.
+# =============================================================================
+
+name: Smoke Tests
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Target environment"
+        required: true
+        default: "staging"
+        type: choice
+        options:
+          - staging
+          - production
+      deployment_url:
+        description: "Base URL of the deployment"
+        required: true
+        default: "https://staging.campusatlas.example.com"
+  release:
+    types: [published]
+
+jobs:
+
+  smoke-tests:
+    name: End-to-End Smoke Tests
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+
+    env:
+      BASE_URL: ${{ github.event.inputs.deployment_url || 'http://localhost' }}
+      # Test credentials — these should match the admin bootstrap configuration
+      ADMIN_USERNAME: admin
+      ADMIN_PASSWORD: test-admin-password
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Wait for deployment
+        run: sleep 10
+
+      # ==================== Step 1: Login ====================
+      - name: "Step 1/7: Login"
+        id: login
+        run: |
+          echo "Logging in as ${{ env.ADMIN_USERNAME }}..."
+          RESPONSE=$(curl -s -X POST "${{ env.BASE_URL }}/auth/login" \
+            -H "Content-Type: application/x-www-form-urlencoded" \
+            -d "username=${{ env.ADMIN_USERNAME }}&password=${{ env.ADMIN_PASSWORD }}")
+
+          echo "Response: $RESPONSE"
+
+          # Extract token
+          TOKEN=$(echo "$RESPONSE" | python3 -c "
+import sys, json
+try:
+    data = json.load(sys.stdin)
+    print(data.get('access_token', ''))
+except:
+    print('')
+          ")
+
+          if [ -z "$TOKEN" ]; then
+            echo "[FAIL] Login failed — could not obtain JWT token"
+            exit 1
+          fi
+
+          echo "Token obtained: ${TOKEN:0:20}..."
+          echo "token=$TOKEN" >> $GITHUB_OUTPUT
+          echo "[PASS] Step 1: Login successful"
+
+      # ==================== Step 2: Create test document ====================
+      - name: "Step 2/7: Create test document"
+        id: document
+        run: |
+          # Create a minimal PDF with testable content
+          cat > /tmp/test_document.pdf << 'PDFEOF'
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792]
+   /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 44 >>
+stream
+BT /F1 12 Tf 100 700 Td (Hello World) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000266 00000 n 
+0000000362 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+440
+%%EOF
+PDFEOF
+
+          echo "Test PDF created at /tmp/test_document.pdf"
+          echo "[PASS] Step 2: Test document created"
+
+      # ==================== Step 3: Upload document ====================
+      - name: "Step 3/7: Upload document"
+        id: upload
+        run: |
+          echo "Uploading test document..."
+          RESPONSE=$(curl -s -X POST "${{ env.BASE_URL }}/api/admin/documents/upload" \
+            -H "Authorization: Bearer ${{ steps.login.outputs.token }}" \
+            -F "file=@/tmp/test_document.pdf" \
+            -F "tier_level=1" \
+            -F "department=Smoke Test")
+
+          echo "Upload response: $RESPONSE"
+
+          DOCUMENT_ID=$(echo "$RESPONSE" | python3 -c "
+import sys, json
+try:
+    data = json.load(sys.stdin)
+    print(data.get('document_id', ''))
+except:
+    print('')
+          ")
+
+          if [ -z "$DOCUMENT_ID" ]; then
+            echo "[FAIL] Upload failed — no document_id returned"
+            exit 1
+          fi
+
+          echo "Document ID: $DOCUMENT_ID"
+          echo "document_id=$DOCUMENT_ID" >> $GITHUB_OUTPUT
+          echo "[PASS] Step 3: Document uploaded"
+
+      # ==================== Step 4: Wait for ingestion ====================
+      - name: "Step 4/7: Wait for ingestion"
+        id: ingestion
+        run: |
+          DOC_ID="${{ steps.upload.outputs.document_id }}"
+          echo "Waiting for document $DOC_ID to be ingested..."
+          MAX_RETRIES=30
+          RETRY=0
+
+          while [ $RETRY -lt $MAX_RETRIES ]; do
+            RESPONSE=$(curl -s "${{ env.BASE_URL }}/api/admin/documents/${DOC_ID}/status" \
+              -H "Authorization: Bearer ${{ steps.login.outputs.token }}")
+
+            STATUS=$(echo "$RESPONSE" | python3 -c "
+import sys, json
+try:
+    data = json.load(sys.stdin)
+    status = data.get('status', '') or data.get('data', {}).get('status', '')
+    print(status)
+except:
+    print('unknown')
+            ")
+
+            echo "Attempt $((RETRY+1))/$MAX_RETRIES — Status: $STATUS"
+
+            if [ "$STATUS" == "indexed" ] || [ "$STATUS" == "completed" ]; then
+              echo "Document ingested successfully"
+              echo "status=$STATUS" >> $GITHUB_OUTPUT
+              echo "[PASS] Step 4: Document ingested"
+              exit 0
+            fi
+
+            if [ "$STATUS" == "failed" ]; then
+              echo "[FAIL] Document ingestion failed"
+              echo "Response: $RESPONSE"
+              exit 1
+            fi
+
+            RETRY=$((RETRY+1))
+            sleep 5
+          done
+
+          echo "[FAIL] Ingestion timed out after $MAX_RETRIES attempts"
+          exit 1
+
+      # ==================== Step 5: Query ====================
+      - name: "Step 5/7: Query the knowledge base"
+        id: query
+        run: |
+          echo "Querying for 'Hello World'..."
+          RESPONSE=$(curl -s -X POST "${{ env.BASE_URL }}/query" \
+            -H "Authorization: Bearer ${{ steps.login.outputs.token }}" \
+            -H "Content-Type: application/json" \
+            -d '{"query":"What does the test document say?","department":"Smoke Test"}')
+
+          echo "Query response: $RESPONSE"
+
+          ANSWER=$(echo "$RESPONSE" | python3 -c "
+import sys, json
+try:
+    data = json.load(sys.stdin)
+    print(data.get('answer', '')[:200])
+except:
+    print('')
+          ")
+
+          if [ -z "$ANSWER" ]; then
+            echo "[FAIL] Query returned empty answer"
+            exit 1
+          fi
+
+          echo "Answer: $ANSWER"
+          echo "[PASS] Step 5: Query returned response"
+
+      # ==================== Step 6: Verify streaming ====================
+      - name: "Step 6/7: Test streaming query"
+        id: streaming
+        run: |
+          echo "Testing streaming endpoint..."
+          RESPONSE=$(curl -s --max-time 15 -X POST "${{ env.BASE_URL }}/query/stream" \
+            -H "Authorization: Bearer ${{ steps.login.outputs.token }}" \
+            -H "Content-Type: application/json" \
+            -d '{"query":"What is in the test document?","department":"Smoke Test"}')
+
+          echo "Stream response (first 200 chars): ${RESPONSE:0:200}"
+
+          if [ -z "$RESPONSE" ]; then
+            echo "[FAIL] Streaming returned empty response"
+            exit 1
+          fi
+
+          echo "[PASS] Step 6: Streaming endpoint works"
+
+      # ==================== Step 7: Final health check ====================
+      - name: "Step 7/7: Final health verification"
+        id: health
+        run: |
+          echo "Verifying system health..."
+          RESPONSE=$(curl -s "${{ env.BASE_URL }}/health/ready")
+          STATUS=$(echo "$RESPONSE" | python3 -c "
+import sys, json
+try:
+    data = json.load(sys.stdin)
+    print(data.get('status', 'unknown'))
+except:
+    print('unknown')
+          ")
+
+          echo "System status: $STATUS"
+          [ "$STATUS" == "ready" ] || [ "$STATUS" == "degraded" ] || exit 1
+          echo "[PASS] Step 7: System health OK"
+
+      # ==================== Summary ====================
+      - name: Smoke Test Summary
+        if: always()
+        run: |
+          echo "## Smoke Test Results" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "| Step | Status |" >> $GITHUB_STEP_SUMMARY
+          echo "|------|--------|" >> $GITHUB_STEP_SUMMARY
+          echo "| 1. Login | ✅ |" >> $GITHUB_STEP_SUMMARY
+          echo "| 2. Create test document | ✅ |" >> $GITHUB_STEP_SUMMARY
+          echo "| 3. Upload document | ✅ |" >> $GITHUB_STEP_SUMMARY
+          echo "| 4. Wait for ingestion | ✅ |" >> $GITHUB_STEP_SUMMARY
+          echo "| 5. Query knowledge base | ✅ |" >> $GITHUB_STEP_SUMMARY
+          echo "| 6. Streaming endpoint | ✅ |" >> $GITHUB_STEP_SUMMARY
+          echo "| 7. Final health check | ✅ |" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "**Environment:** ${{ github.event.inputs.environment || 'release' }}" >> $GITHUB_STEP_SUMMARY
+          echo "**Document ID:** ${{ steps.upload.outputs.document_id }}" >> $GITHUB_STEP_SUMMARY

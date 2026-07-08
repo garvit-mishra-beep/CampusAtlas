@@ -1,0 +1,258 @@
+# =============================================================================
+# CampusAtlas V1 — Production Docker Stack
+# =============================================================================
+# Deploy with: docker-compose -f infrastructure/docker-compose.prod.yml up -d
+#
+# Prerequisites:
+#   1. Create an .env file in this directory with all required variables
+#      (see env.template in this directory).
+#   2. Ensure Ollama or your LLM provider is reachable at GENERATION_API_BASE.
+#   3. Open ports 80 and 443 in your firewall.
+# =============================================================================
+
+x-logging: &default-logging
+  driver: "json-file"
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+x-restart: &restart-policy
+  restart: unless-stopped
+
+# =============================================================================
+# Networks — isolate backend from frontend traffic
+# =============================================================================
+networks:
+  frontend:
+    driver: bridge
+  backend:
+    driver: bridge
+    internal: true          # Backend services have no public route
+
+# =============================================================================
+# Volumes — persistent data across restarts
+# =============================================================================
+volumes:
+  postgres-data:
+  redis-data:
+  qdrant-data:
+  qdrant-snapshots:
+  temporal-data:
+  uploads:
+  nginx-cache:
+
+# =============================================================================
+# Services
+# =============================================================================
+services:
+
+  # ==================== Reverse Proxy ====================
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: campusatlas-nginx
+    <<: *restart-policy
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/ssl:/etc/nginx/ssl:ro
+      - nginx-cache:/var/cache/nginx
+    depends_on:
+      frontend:
+        condition: service_started
+      backend:
+        condition: service_started
+    networks:
+      - frontend
+    healthcheck:
+      test: ["CMD", "nginx", "-t"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    logging: *default-logging
+
+  # ==================== Frontend (Next.js) ====================
+  frontend:
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
+    container_name: campusatlas-frontend
+    <<: *restart-policy
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_API_URL=http://backend:8000
+    expose:
+      - "3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - frontend
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+    logging: *default-logging
+
+  # ==================== Backend API (FastAPI) ====================
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    container_name: campusatlas-backend
+    <<: *restart-policy
+    env_file:
+      - ./env/backend.env
+    expose:
+      - "8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+      temporal:
+        condition: service_healthy
+    networks:
+      - frontend
+      - backend
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      start_period: 60s
+      retries: 5
+    logging: *default-logging
+
+  # ==================== Ingestion Worker (Temporal) ====================
+  worker:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile.worker
+    container_name: campusatlas-worker
+    <<: *restart-policy
+    env_file:
+      - ./env/backend.env
+    depends_on:
+      temporal:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+    networks:
+      - backend
+    logging: *default-logging
+
+  # ==================== PostgreSQL ====================
+  postgres:
+    image: postgres:16-alpine
+    container_name: campusatlas-postgres
+    <<: *restart-policy
+    environment:
+      POSTGRES_USER: "${POSTGRES_USER:-campusatlas}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Required}"
+      POSTGRES_DB: "${POSTGRES_DB:-campusatlas}"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro
+    expose:
+      - "5432"
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-campusatlas} -d ${POSTGRES_DB:-campusatlas}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    logging: *default-logging
+
+  # ==================== Redis ====================
+  redis:
+    image: redis:7-alpine
+    container_name: campusatlas-redis
+    <<: *restart-policy
+    command: redis-server --appendonly yes --requirepass "${REDIS_PASSWORD:-}"
+    volumes:
+      - redis-data:/data
+    expose:
+      - "6379"
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    logging: *default-logging
+
+  # ==================== Qdrant (Vector DB) ====================
+  qdrant:
+    image: qdrant/qdrant:v1.10.0
+    container_name: campusatlas-qdrant
+    <<: *restart-policy
+    volumes:
+      - qdrant-data:/qdrant/storage
+      - qdrant-snapshots:/qdrant/snapshots
+    expose:
+      - "6333"
+      - "6334"
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:6333/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    logging: *default-logging
+
+  # ==================== Temporal (Workflow Engine) ====================
+  temporal:
+    image: temporalio/auto-setup:1.23.0
+    container_name: campusatlas-temporal
+    <<: *restart-policy
+    environment:
+      - DB=postgresql
+      - POSTGRES_USER=${TEMPORAL_PG_USER:-campusatlas}
+      - POSTGRES_PWD=${TEMPORAL_PG_PASSWORD?Required}
+      - POSTGRES_SEEDS=postgres
+      - DYNAMIC_CONFIG_FILE_PATH=/etc/temporal/config/dynamic.yaml
+    volumes:
+      - temporal-data:/etc/temporal/data
+    expose:
+      - "7233"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD", "grpc_health_probe", "-addr=:7233"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 45s
+    logging: *default-logging
+
+  # ==================== Temporal Admin UI ====================
+  temporal-ui:
+    image: temporalio/ui:2.20.0
+    container_name: campusatlas-temporal-ui
+    <<: *restart-policy
+    environment:
+      - TEMPLATE_HOSTPORT=localhost:8080
+      - GRPC_HOST=temporal:7233
+    expose:
+      - "8080"
+    depends_on:
+      temporal:
+        condition: service_healthy
+    networks:
+      - backend
+    logging: *default-logging

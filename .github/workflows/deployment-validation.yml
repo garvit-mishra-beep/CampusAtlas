@@ -1,0 +1,131 @@
+# =============================================================================
+# CampusAtlas V1 — Deployment Validation
+# =============================================================================
+# Validates that all services are healthy after a deployment.
+# Can be triggered manually or as part of a release pipeline.
+# =============================================================================
+
+name: Deployment Validation
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Target environment"
+        required: true
+        default: "staging"
+        type: choice
+        options:
+          - staging
+          - production
+      deployment_url:
+        description: "Base URL of the deployment"
+        required: true
+        default: "https://staging.campusatlas.example.com"
+  release:
+    types: [published]
+
+jobs:
+
+  validate:
+    name: Validate Deployment
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+
+    env:
+      BASE_URL: ${{ github.event.inputs.deployment_url || 'http://localhost' }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Wait for deployment to stabilize
+        run: sleep 15
+
+      # ==================== Health Endpoints ====================
+      - name: Health — Liveness
+        run: |
+          echo "Checking ${{ env.BASE_URL }}/health"
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" "${{ env.BASE_URL }}/health")
+          echo "Status: $STATUS"
+          [ "$STATUS" == "200" ] || exit 1
+          echo "[PASS] Liveness endpoint"
+
+      - name: Health — Readiness
+        run: |
+          echo "Checking ${{ env.BASE_URL }}/health/ready"
+          RESPONSE=$(curl -s "${{ env.BASE_URL }}/health/ready")
+          STATUS=$(echo "$RESPONSE" | python3 -c "import sys,json; print(json.load(sys.stdin)['status'])")
+          echo "Status: $STATUS"
+          [ "$STATUS" == "ready" ] || [ "$STATUS" == "degraded" ] || exit 1
+          echo "[PASS] Readiness endpoint (status: $STATUS)"
+
+      # ==================== Authentication ====================
+      - name: Auth — Login endpoint responds
+        run: |
+          RESPONSE=$(curl -s -o /dev/null -w "%{http_code}" \
+            -X POST "${{ env.BASE_URL }}/auth/login" \
+            -H "Content-Type: application/x-www-form-urlencoded" \
+            -d "username=admin&password=test" 2>/dev/null || echo "000")
+          echo "Login response: $RESPONSE"
+          [ "$RESPONSE" == "401" ] || [ "$RESPONSE" == "200" ] || [ "$RESPONSE" == "429" ] || exit 1
+          echo "[PASS] Auth endpoint responds (expected 401/429 for bad credentials)"
+
+      # ==================== API ====================
+      - name: API — Query endpoint requires auth
+        run: |
+          RESPONSE=$(curl -s -o /dev/null -w "%{http_code}" \
+            -X POST "${{ env.BASE_URL }}/query" \
+            -H "Content-Type: application/json" \
+            -d '{"query":"test"}' 2>/dev/null || echo "000")
+          echo "Query (no auth): $RESPONSE"
+          [ "$RESPONSE" == "401" ] || [ "$RESPONSE" == "403" ] || exit 1
+          echo "[PASS] Query endpoint requires authentication"
+
+      - name: API — Metrics endpoint exists
+        run: |
+          RESPONSE=$(curl -s -o /dev/null -w "%{http_code}" \
+            "${{ env.BASE_URL }}/metrics" 2>/dev/null || echo "000")
+          echo "Metrics: $RESPONSE"
+          # Metrics may be internal-only behind nginx; 200, 401, or 404 are acceptable
+          echo "[INFO] Metrics endpoint: $RESPONSE"
+
+      # ==================== Admin Portal ====================
+      - name: Admin — Frontend serves admin page
+        run: |
+          RESPONSE=$(curl -s -o /dev/null -w "%{http_code}" \
+            "${{ env.BASE_URL }}/admin" 2>/dev/null || echo "000")
+          echo "Admin page: $RESPONSE"
+          # Frontend may redirect to login; 200, 301, 302, 307 are acceptable
+          [ "$RESPONSE" == "200" ] || [ "$RESPONSE" == "301" ] || [ "$RESPONSE" == "302" ] || [ "$RESPONSE" == "307" ] || exit 1
+          echo "[PASS] Admin portal accessible"
+
+      # ==================== Frontend ====================
+      - name: Frontend — Homepage loads
+        run: |
+          RESPONSE=$(curl -s -o /dev/null -w "%{http_code}" \
+            "${{ env.BASE_URL }}/" 2>/dev/null || echo "000")
+          echo "Homepage: $RESPONSE"
+          [ "$RESPONSE" == "200" ] || [ "$RESPONSE" == "301" ] || [ "$RESPONSE" == "302" ] || exit 1
+          echo "[PASS] Frontend homepage loads"
+
+      # ==================== Security Headers ====================
+      - name: Security — Headers present
+        run: |
+          HEADERS=$(curl -sI "${{ env.BASE_URL }}/")
+          echo "$HEADERS"
+
+          # Check for security headers
+          echo "$HEADERS" | grep -i "strict-transport-security" && echo "[PASS] HSTS header" || echo "[WARN] HSTS header missing"
+          echo "$HEADERS" | grep -i "x-content-type-options" && echo "[PASS] X-Content-Type-Options header" || echo "[WARN] X-Content-Type-Options missing"
+          echo "$HEADERS" | grep -i "x-frame-options" && echo "[PASS] X-Frame-Options header" || echo "[WARN] X-Frame-Options missing"
+
+      # ==================== Summary ====================
+      - name: Validation Summary
+        if: always()
+        run: |
+          echo "## Deployment Validation Summary" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "**Environment:** ${{ github.event.inputs.environment || 'release' }}" >> $GITHUB_STEP_SUMMARY
+          echo "**URL:** ${{ env.BASE_URL }}" >> $GITHUB_STEP_SUMMARY
+          echo "**Timestamp:** $(date -u)" >> $GITHUB_STEP_SUMMARY

@@ -1,0 +1,232 @@
+# =============================================================================
+# CampusAtlas V1 — Release Automation
+# =============================================================================
+# Triggered by semantic version tags (v1.0.0, v1.1.0, etc.).
+# Builds all artifacts, generates release notes, creates a GitHub Release.
+# =============================================================================
+
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_OWNER: anomalyco
+  BACKEND_IMAGE: campusatlas-backend
+  FRONTEND_IMAGE: campusatlas-frontend
+  WORKER_IMAGE: campusatlas-worker
+  NGINX_IMAGE: campusatlas-nginx
+
+jobs:
+
+  # --------------------------------------------------------------------------
+  # Pre-release validation
+  # --------------------------------------------------------------------------
+  preflight:
+    name: Pre-flight Checks
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate tag format
+        run: |
+          TAG="${GITHUB_REF#refs/tags/}"
+          if ! echo "$TAG" | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "Invalid tag format: $TAG (expected vX.Y.Z)"
+            exit 1
+          fi
+          echo "Tag validated: $TAG"
+
+      - name: Check CHANGELOG is updated
+        run: |
+          TAG="${GITHUB_REF#refs/tags/}"
+          VERSION="${TAG#v}"
+          if ! grep -q "## \[$VERSION\]" CHANGELOG.md; then
+            echo "CHANGELOG.md not updated for version $VERSION"
+            exit 1
+          fi
+          echo "CHANGELOG confirmed for $VERSION"
+
+  # --------------------------------------------------------------------------
+  # Build all Docker images
+  # --------------------------------------------------------------------------
+  build-images:
+    name: Build Container Images
+    needs: preflight
+    uses: ./.github/workflows/docker-build.yml
+    secrets: inherit
+
+  # --------------------------------------------------------------------------
+  # Generate release artifacts
+  # --------------------------------------------------------------------------
+  artifacts:
+    name: Release Artifacts
+    needs: preflight
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Extract version
+        id: version
+        run: |
+          TAG="${GITHUB_REF#refs/tags/}"
+          VERSION="${TAG#v}"
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "tag=$TAG" >> $GITHUB_OUTPUT
+
+      - name: Generate version metadata
+        run: |
+          SHA_SHORT=$(git rev-parse --short HEAD)
+          DATE=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+
+          cat > version.json << EOF
+          {
+            "version": "${{ steps.version.outputs.version }}",
+            "tag": "${{ steps.version.outputs.tag }}",
+            "commit": "${{ github.sha }}",
+            "commit_short": "$SHA_SHORT",
+            "build_date": "$DATE",
+            "repository": "${{ github.server_url }}/${{ github.repository }}",
+            "go_package": "${{ env.REGISTRY }}/${{ env.IMAGE_OWNER }}/${{ env.BACKEND_IMAGE }}",
+            "images": {
+              "backend": "${{ env.REGISTRY }}/${{ env.IMAGE_OWNER }}/${{ env.BACKEND_IMAGE }}:${{ steps.version.outputs.version }}",
+              "worker": "${{ env.REGISTRY }}/${{ env.IMAGE_OWNER }}/${{ env.WORKER_IMAGE }}:${{ steps.version.outputs.version }}",
+              "frontend": "${{ env.REGISTRY }}/${{ env.IMAGE_OWNER }}/${{ env.FRONTEND_IMAGE }}:${{ steps.version.outputs.version }}",
+              "nginx": "${{ env.REGISTRY }}/${{ env.IMAGE_OWNER }}/${{ env.NGINX_IMAGE }}:${{ steps.version.outputs.version }}"
+            }
+          }
+          EOF
+          echo "version.json generated"
+
+      - name: Generate checksums
+        run: |
+          # Generate SHA256 checksums for config files
+          sha256sum infrastructure/docker-compose.prod.yml > checksums.txt
+          sha256sum infrastructure/env/backend.env.template >> checksums.txt
+          sha256sum infrastructure/env/compose.env.template >> checksums.txt
+          sha256sum infrastructure/nginx/nginx.conf >> checksums.txt
+          sha256sum CHANGELOG.md >> checksums.txt
+          echo "checksums.txt generated"
+
+      - name: Bundle release assets
+        run: |
+          mkdir -p release-bundle
+
+          # Documentation
+          cp infrastructure/docs/RELEASE_NOTES_v1.0.0.md release-bundle/
+          cp infrastructure/docs/RELEASE_CHECKLIST.md release-bundle/
+          cp infrastructure/docs/PRODUCTION_DOCKER_GUIDE.md release-bundle/
+          cp infrastructure/docs/ENVIRONMENT_CONFIGURATION.md release-bundle/
+          cp infrastructure/docs/REVERSE_PROXY_CONFIGURATION.md release-bundle/
+          cp infrastructure/docs/BACKUP_AND_RECOVERY.md release-bundle/
+          cp infrastructure/docs/OPERATIONS_RUNBOOK.md release-bundle/
+
+          # Configuration
+          cp infrastructure/docker-compose.prod.yml release-bundle/
+          cp infrastructure/env/backend.env.template release-bundle/
+          cp infrastructure/env/compose.env.template release-bundle/
+          cp infrastructure/nginx/nginx.conf release-bundle/
+
+          # Version metadata
+          cp version.json release-bundle/
+          cp checksums.txt release-bundle/
+
+          echo "Release bundle prepared:"
+          ls -la release-bundle/
+
+      - name: Upload release bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-bundle-${{ steps.version.outputs.version }}
+          path: release-bundle/
+          retention-days: 90
+
+      - name: Upload version metadata
+        uses: actions/upload-artifact@v4
+        with:
+          name: version-${{ steps.version.outputs.version }}
+          path: version.json
+
+  # --------------------------------------------------------------------------
+  # Create GitHub Release
+  # --------------------------------------------------------------------------
+  github-release:
+    name: GitHub Release
+    needs: [preflight, build-images, artifacts]
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      packages: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Extract version
+        id: version
+        run: |
+          TAG="${GITHUB_REF#refs/tags/}"
+          VERSION="${TAG#v}"
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+
+      - name: Download release bundle
+        uses: actions/download-artifact@v4
+        with:
+          name: release-bundle-${{ steps.version.outputs.version }}
+          path: release-bundle
+
+      - name: Download version metadata
+        uses: actions/download-artifact@v4
+        with:
+          name: version-${{ steps.version.outputs.version }}
+
+      - name: Generate release notes
+        id: notes
+        run: |
+          # Extract changelog for this version
+          VERSION="${{ steps.version.outputs.version }}"
+          CHANGELOG=$(python3 -c "
+import re
+with open('CHANGELOG.md') as f:
+    content = f.read()
+# Find the section for this version
+pattern = r'## \[' + re.escape(VERSION) + r'\](.*?)(?=\n## \[|\Z)'
+match = re.search(pattern, content, re.DOTALL)
+if match:
+    print(match.group(1).strip())
+else:
+    print('See CHANGELOG.md for details.')
+")
+          # Write to file (handle multiline)
+          echo "$CHANGELOG" > release_body.md
+          echo "Release notes extracted"
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: CampusAtlas ${{ github.ref_name }}
+          body_path: release_body.md
+          draft: false
+          prerelease: false
+          files: |
+            release-bundle/**
+            version.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

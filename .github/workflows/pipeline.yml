@@ -1,0 +1,116 @@
+# =============================================================================
+# CampusAtlas V1 — CI/CD Pipeline Orchestrator
+# =============================================================================
+# Single entry point for the full CI/CD pipeline.
+# Triggers: push to main, pull request, version tag.
+#
+# Pipeline flow:
+#   PR:         CI → Security (parallel)
+#   Push main:  CI → Quality Gates → Container Build → Security (parallel)
+#   Tag v*:     CI → Quality Gates → Security → Container Build → Release
+# =============================================================================
+
+name: Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  release:
+    types: [published]
+
+jobs:
+
+  # ==================== Gate: Path filtering ====================
+  changes:
+    name: Detect Changes
+    runs-on: ubuntu-22.04
+    timeout-minutes: 2
+    outputs:
+      backend: ${{ steps.filter.outputs.backend }}
+      frontend: ${{ steps.filter.outputs.frontend }}
+      infra: ${{ steps.filter.outputs.infra }}
+      docs: ${{ steps.filter.outputs.docs }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Path filter
+        uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            backend:
+              - 'backend/**'
+              - '!backend/evaluation/reports/**'
+              - '!backend/evaluation/corpus/**'
+              - '!backend/**/*.md'
+            frontend:
+              - 'frontend/**'
+              - '!frontend/**/*.md'
+            infra:
+              - 'infrastructure/**'
+              - 'Dockerfile*'
+              - '.dockerignore*'
+              - '.github/workflows/**'
+            docs:
+              - '**/*.md'
+
+  # ==================== Stage 1: CI ====================
+  ci:
+    name: Continuous Integration
+    needs: changes
+    if: ${{ needs.changes.outputs.backend == 'true' || needs.changes.outputs.frontend == 'true' || needs.changes.outputs.infra == 'true' }}
+    uses: ./.github/workflows/ci.yml
+    secrets: inherit
+
+  # ==================== Stage 2: Quality Gates ====================
+  quality:
+    name: AI Quality Gates
+    needs: ci
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
+    uses: ./.github/workflows/quality-gates.yml
+    secrets: inherit
+
+  # ==================== Stage 3: Security ====================
+  security:
+    name: Security Scan
+    needs: ci
+    uses: ./.github/workflows/security.yml
+    secrets: inherit
+
+  # ==================== Stage 4: Container Build ====================
+  containers:
+    name: Container Build
+    needs: [quality, security]
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
+    uses: ./.github/workflows/docker-build.yml
+    secrets: inherit
+
+  # ==================== Stage 5: Release ====================
+  release:
+    name: Release
+    needs: [containers, quality, security]
+    if: startsWith(github.ref, 'refs/tags/v')
+    uses: ./.github/workflows/release.yml
+    secrets: inherit
+
+  # ==================== Status Badge ====================
+  status:
+    name: Pipeline Status
+    if: always()
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Check status
+        run: |
+          echo "## Pipeline Status" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "| Stage | Status |" >> $GITHUB_STEP_SUMMARY
+          echo "|-------|--------|" >> $GITHUB_STEP_SUMMARY
+          echo "| CI | ${{ needs.ci.result || 'skipped' }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Quality Gates | ${{ needs.quality.result || 'skipped' }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Security | ${{ needs.security.result || 'skipped' }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Containers | ${{ needs.containers.result || 'skipped' }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Release | ${{ needs.release.result || 'skipped' }} |" >> $GITHUB_STEP_SUMMARY

@@ -1,0 +1,217 @@
+# =============================================================================
+# CampusAtlas V1 — AI Quality Gates
+# =============================================================================
+# Runs on push to main and on release tags.
+# Evaluates retrieval, answer, grounding, citation, governance, and
+# unknown-question handling against RC1 baselines.
+#
+# Fails the pipeline if any metric drops below its threshold.
+# =============================================================================
+
+name: AI Quality Gates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  release:
+    types: [published]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  EVAL_DIR: backend/evaluation
+  REPORTS_DIR: backend/evaluation/reports
+  PYTHON_VERSION: "3.12"
+
+jobs:
+
+  quality-gates:
+    name: Quality Gates
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python ${{ env.PYTHON_VERSION }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Cache pip
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-eval-${{ hashFiles('backend/requirements.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-eval-
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libmagic1
+
+      - name: Install Python dependencies
+        run: |
+          cd backend
+          pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run retrieval evaluation
+        id: retrieval
+        continue-on-error: false
+        run: |
+          cd ${{ env.EVAL_DIR }}
+          python runners/retrieval_eval.py --output ${{ env.REPORTS_DIR }}/retrieval_report.json
+          echo "status=completed" >> $GITHUB_OUTPUT
+
+      - name: Run grounding evaluation
+        id: grounding
+        continue-on-error: false
+        run: |
+          cd ${{ env.EVAL_DIR }}
+          python runners/grounding_eval.py --output ${{ env.REPORTS_DIR }}/grounding_report.json
+          echo "status=completed" >> $GITHUB_OUTPUT
+
+      - name: Run citation evaluation
+        id: citation
+        continue-on-error: false
+        run: |
+          cd ${{ env.EVAL_DIR }}
+          python runners/citation_eval.py --output ${{ env.REPORTS_DIR }}/citation_report.json
+          echo "status=completed" >> $GITHUB_OUTPUT
+
+      - name: Run governance evaluation
+        id: governance
+        continue-on-error: false
+        run: |
+          cd ${{ env.EVAL_DIR }}
+          python runners/governance_eval.py --output ${{ env.REPORTS_DIR }}/governance_report.json
+          echo "status=completed" >> $GITHUB_OUTPUT
+
+      - name: Run unknown-questions evaluation
+        id: unknown
+        continue-on-error: false
+        run: |
+          cd ${{ env.EVAL_DIR }}
+          python runners/unknown_questions_eval.py --output ${{ env.REPORTS_DIR }}/unknown_questions_report.json
+          echo "status=completed" >> $GITHUB_OUTPUT
+
+      - name: Run full evaluation
+        id: full
+        continue-on-error: false
+        run: |
+          cd ${{ env.EVAL_DIR }}
+          python runners/full_eval.py --output ${{ env.REPORTS_DIR }}/full_eval_report.json
+          echo "status=completed" >> $GITHUB_OUTPUT
+
+      - name: Parse evaluation results and enforce gates
+        id: parse
+        run: |
+          cd ${{ github.workspace }}
+
+          set +e
+          FAILURES=""
+
+          for report in ${{ env.REPORTS_DIR }}/*.json; do
+            name=$(basename "$report" .json)
+            echo "--- Parsing: $name ---"
+
+            # Extract key metrics (adjust jq keys to match actual report schema)
+            # Each eval runner outputs JSON with metric_name: value
+            if jq -e . "$report" > /dev/null 2>&1; then
+              echo "[PASS] $name report is valid JSON"
+
+              # === Threshold enforcement ===
+              # Retrieval
+              if echo "$name" | grep -q "retrieval"; then
+                recall=$(jq -r '.metrics.recall // .recall // "0"' "$report")
+                echo "Recall: $recall"
+                if (( $(echo "$recall < 0.85" | bc -l) )); then
+                  echo "[FAIL] $name: Recall $recall below threshold 0.85"
+                  FAILURES="$FAILURES $name(recall=$recall)"
+                fi
+              fi
+
+              # Grounding
+              if echo "$name" | grep -q "grounding"; then
+                grounding_score=$(jq -r '.metrics.grounding_score // .grounding_score // "0"' "$report")
+                echo "Grounding score: $grounding_score"
+                if (( $(echo "$grounding_score < 0.80" | bc -l) )); then
+                  echo "[FAIL] $name: Grounding $grounding_score below threshold 0.80"
+                  FAILURES="$FAILURES $name(grounding=$grounding_score)"
+                fi
+              fi
+
+              # Citation accuracy
+              if echo "$name" | grep -q "citation"; then
+                accuracy=$(jq -r '.metrics.citation_accuracy // .citation_accuracy // "0"' "$report")
+                echo "Citation accuracy: $accuracy"
+                if (( $(echo "$accuracy < 0.90" | bc -l) )); then
+                  echo "[FAIL] $name: Citation accuracy $accuracy below threshold 0.90"
+                  FAILURES="$FAILURES $name(citation=$accuracy)"
+                fi
+              fi
+
+              # Governance
+              if echo "$name" | grep -q "governance"; then
+                compliance=$(jq -r '.metrics.compliance_rate // .compliance_rate // "0"' "$report")
+                echo "Governance compliance: $compliance"
+                if (( $(echo "$compliance < 0.95" | bc -l) )); then
+                  echo "[FAIL] $name: Compliance $compliance below threshold 0.95"
+                  FAILURES="$FAILURES $name(compliance=$compliance)"
+                fi
+              fi
+
+              # Unknown questions
+              if echo "$name" | grep -q "unknown"; then
+                correct_rejection=$(jq -r '.metrics.correct_rejection_rate // .correct_rejection_rate // "0"' "$report")
+                echo "Unknown question rejection rate: $correct_rejection"
+                if (( $(echo "$correct_rejection < 0.90" | bc -l) )); then
+                  echo "[FAIL] $name: Rejection rate $correct_rejection below threshold 0.90"
+                  FAILURES="$FAILURES $name(rejection=$correct_rejection)"
+                fi
+              fi
+
+              # Full evaluation — check overall trust score
+              if echo "$name" | grep -q "full"; then
+                trust=$(jq -r '.metrics.overall_trust_score // .overall_trust_score // "0"' "$report")
+                echo "Overall trust score: $trust"
+                if (( $(echo "$trust < 0.90" | bc -l) )); then
+                  echo "[FAIL] $name: Trust score $trust below threshold 0.90"
+                  FAILURES="$FAILURES $name(trust=$trust)"
+                fi
+              fi
+            else
+              echo "[FAIL] $name report is NOT valid JSON"
+              FAILURES="$FAILURES $name(invalid-json)"
+            fi
+          done
+
+          if [ -n "$FAILURES" ]; then
+            echo "FAILURES=$FAILURES" >> $GITHUB_ENV
+            echo "Quality gates FAILED: $FAILURES"
+            exit 1
+          fi
+
+          echo "All quality gates PASSED"
+          echo "FAILURES=" >> $GITHUB_ENV
+
+      - name: Upload evaluation reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evaluation-reports
+          path: ${{ env.REPORTS_DIR }}/
+          retention-days: 30
+
+      - name: Notify on failure
+        if: failure()
+        run: |
+          echo "::warning::AI Quality Gates failed. Review evaluation reports for details."
+          echo "Affected areas: ${{ env.FAILURES }}"
