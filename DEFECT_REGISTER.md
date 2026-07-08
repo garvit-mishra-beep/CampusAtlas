@@ -17,6 +17,7 @@ Regression test column: ✅ exists · ⏳ harness only · ❌ none yet.
 | P1-1 | High     | Open              | `HybridRetriever` rebuilt per request: reranker + embedder reload and full BM25 corpus re-scan each query | ⏳ `perf_baseline.py` (no baseline captured yet)   | Sprint 8 |
 | P1-3 | Medium   | Open              | Grounding is lexical (`SequenceMatcher` + word overlap), not semantic; can pass hallucinations / drop paraphrases | ❌ none yet                                        | Backlog |
 | P1-4 | Low      | Open              | "Streaming" fully buffers the LLM output, then emits sentence chunks — not token streaming | ❌ none yet                                        | Backlog |
+| F-1  | High     | Open              | Frontend `lib/api.ts` omits the `/api` prefix the `next.config.ts` rewrite requires, so every `api.*` call (login + entire admin portal) 404s against the Next origin; raw `fetch` sites correctly use `/api` | ❌ none yet | Pending (frontend) |
 
 ## Notes
 - **P0-2 masks P0-1 at runtime:** dense search (P0-2) runs before the `int()`
