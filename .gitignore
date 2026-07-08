@@ -7,6 +7,25 @@ venv/
 ENV/
 env/
 .env
+*.egg-info/
+
+# Node
+node_modules/
+.next/
+.next-env.d.ts
+tsconfig.tsbuildinfo
+
+# Frontend
+frontend/.env.local
+
+# Infrastructure
+infrastructure/.env
+infrastructure/env/backend.env
+infrastructure/nginx/ssl/
+infrastructure/backups/
+
+# Storage (uploaded documents, local state)
+storage/
 
 # Tests & Coverage
 .coverage
@@ -24,3 +43,15 @@ Thumbs.db
 *.zip
 *.tar.gz
 *.rar
+
+# Docker
+.docker/
+
+# Generated Next.js env types (note: filename has NO leading dot)
+next-env.d.ts
+
+# Ad-hoc debug / scratch scripts at repo root (not part of the application)
+/_debug*.py
+/_verify_observability.py
+/test.py
+/test_script.py
