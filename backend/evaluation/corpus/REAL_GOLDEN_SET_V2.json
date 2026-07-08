@@ -1,0 +1,377 @@
+[
+  {
+    "question": "What are the admission requirements for the Computer Science undergraduate program?",
+    "relevant_documents": [
+      "undergraduate_catalog_2023-2024.pdf",
+      "cs_department_handbook.pdf"
+    ],
+    "relevant_chunks": [
+      "7",
+      "22"
+    ],
+    "expected_documents": [
+      "undergraduate_catalog_2023-2024.pdf",
+      "cs_department_handbook.pdf"
+    ],
+    "expected_chunk_ids": [
+      "7",
+      "22"
+    ],
+    "all_document_chunks": [
+      "22",
+      "23",
+      "7"
+    ],
+    "primary_chunk": "22",
+    "secondary_chunks": [
+      "7"
+    ],
+    "category": "Admissions",
+    "tier_level": 1,
+    "department": "Computer Science"
+  },
+  {
+    "question": "What is the minimum attendance requirement for undergraduate courses?",
+    "relevant_documents": [
+      "attendance_policy.pdf",
+      "academic_regulations.pdf"
+    ],
+    "relevant_chunks": [
+      "1",
+      "4"
+    ],
+    "expected_documents": [
+      "attendance_policy.pdf",
+      "academic_regulations.pdf"
+    ],
+    "expected_chunk_ids": [
+      "1",
+      "4"
+    ],
+    "all_document_chunks": [
+      "1",
+      "4"
+    ],
+    "primary_chunk": "4",
+    "secondary_chunks": [
+      "1"
+    ],
+    "category": "Attendance",
+    "tier_level": 1,
+    "department": "Academic Affairs"
+  },
+  {
+    "question": "What is the deadline for dropping a course without academic penalty?",
+    "relevant_documents": [
+      "academic_calendar.pdf",
+      "registration_guidelines.pdf",
+      "course_withdrawal_policy.pdf",
+      "academic_regulations.pdf"
+    ],
+    "relevant_chunks": [
+      "0",
+      "1",
+      "6",
+      "16"
+    ],
+    "expected_documents": [
+      "academic_calendar.pdf",
+      "registration_guidelines.pdf",
+      "course_withdrawal_policy.pdf",
+      "academic_regulations.pdf"
+    ],
+    "expected_chunk_ids": [
+      "0",
+      "1",
+      "6",
+      "16"
+    ],
+    "all_document_chunks": [
+      "0",
+      "1",
+      "16",
+      "6"
+    ],
+    "primary_chunk": "0",
+    "secondary_chunks": [
+      "1",
+      "16",
+      "6"
+    ],
+    "category": "Academic Policies",
+    "tier_level": 1,
+    "department": "Registrar"
+  },
+  {
+    "question": "What are the requirements for satisfactory academic progress?",
+    "relevant_documents": [
+      "academic_standing_policy.pdf",
+      "student_handbook.pdf"
+    ],
+    "relevant_chunks": [
+      "3",
+      "18"
+    ],
+    "expected_documents": [
+      "academic_standing_policy.pdf",
+      "student_handbook.pdf"
+    ],
+    "expected_chunk_ids": [
+      "3",
+      "18"
+    ],
+    "all_document_chunks": [
+      "18",
+      "3"
+    ],
+    "primary_chunk": "3",
+    "secondary_chunks": [
+      "18"
+    ],
+    "category": "Academic Policies",
+    "tier_level": 1,
+    "department": "Academic Affairs"
+  },
+  {
+    "question": "What is the tuition payment deadline for the fall semester?",
+    "relevant_documents": [
+      "tuition_and_fees.pdf",
+      "billing_calendar.pdf"
+    ],
+    "relevant_chunks": [
+      "5",
+      "20"
+    ],
+    "expected_documents": [
+      "tuition_and_fees.pdf",
+      "billing_calendar.pdf"
+    ],
+    "expected_chunk_ids": [
+      "5",
+      "20"
+    ],
+    "all_document_chunks": [
+      "20",
+      "5"
+    ],
+    "primary_chunk": "20",
+    "secondary_chunks": [
+      "5"
+    ],
+    "category": "Fee Policies",
+    "tier_level": 3,
+    "department": "Bursar's Office"
+  },
+  {
+    "question": "How do I apply for on-campus housing?",
+    "relevant_documents": [
+      "housing_guide.pdf",
+      "residential_life_handbook.pdf"
+    ],
+    "relevant_chunks": [
+      "10",
+      "17"
+    ],
+    "expected_documents": [
+      "housing_guide.pdf",
+      "residential_life_handbook.pdf"
+    ],
+    "expected_chunk_ids": [
+      "10",
+      "17"
+    ],
+    "all_document_chunks": [
+      "10",
+      "17"
+    ],
+    "primary_chunk": "10",
+    "secondary_chunks": [
+      "17"
+    ],
+    "category": "Campus Services",
+    "tier_level": 1,
+    "department": "Residential Life"
+  },
+  {
+    "question": "What are the library hours during finals week?",
+    "relevant_documents": [
+      "library_services.pdf",
+      "student_handbook.pdf"
+    ],
+    "relevant_chunks": [
+      "13",
+      "18"
+    ],
+    "expected_documents": [
+      "library_services.pdf",
+      "student_handbook.pdf"
+    ],
+    "expected_chunk_ids": [
+      "13",
+      "18"
+    ],
+    "all_document_chunks": [
+      "13",
+      "18"
+    ],
+    "primary_chunk": "13",
+    "secondary_chunks": [
+      "18"
+    ],
+    "category": "Campus Services",
+    "tier_level": 1,
+    "department": "Library",
+    "notes": "Expected docs library_hours.pdf and academic_services_guide.pdf not in corpus. Using library_services.pdf (the only library doc) and student_handbook.pdf (mentions library hours)"
+  },
+  {
+    "question": "What is the process for requesting disability accommodations?",
+    "relevant_documents": [
+      "student_handbook.pdf"
+    ],
+    "relevant_chunks": [
+      "18"
+    ],
+    "expected_documents": [
+      "student_handbook.pdf"
+    ],
+    "expected_chunk_ids": [
+      "18"
+    ],
+    "all_document_chunks": [
+      "18"
+    ],
+    "primary_chunk": "18",
+    "secondary_chunks": [],
+    "category": "Campus Services",
+    "tier_level": 1,
+    "department": "Disability Services",
+    "notes": "Expected doc disability_services_guide.pdf not in corpus. student_handbook.pdf mentions but lacks full details \u2014 partial coverage."
+  },
+  {
+    "question": "How many credits are required to graduate with a bachelor's degree?",
+    "relevant_documents": [
+      "undergraduate_catalog_2023-2024.pdf"
+    ],
+    "relevant_chunks": [
+      "23"
+    ],
+    "expected_documents": [
+      "undergraduate_catalog_2023-2024.pdf"
+    ],
+    "expected_chunk_ids": [
+      "23"
+    ],
+    "all_document_chunks": [
+      "22",
+      "23"
+    ],
+    "primary_chunk": "23",
+    "secondary_chunks": [],
+    "category": "Academic Policies",
+    "tier_level": 1,
+    "department": "Registrar",
+    "notes": "Expected docs degree_requirements.pdf and academic_catalog.pdf not in corpus. undergraduate_catalog_2023-2024.pdf has 'Graduation Requirements' section."
+  },
+  {
+    "question": "What is the policy on late assignment submissions?",
+    "relevant_documents": [
+      "late_assignment_policy.pdf"
+    ],
+    "relevant_chunks": [
+      "12"
+    ],
+    "expected_documents": [
+      "late_assignment_policy.pdf"
+    ],
+    "expected_chunk_ids": [
+      "12"
+    ],
+    "all_document_chunks": [
+      "12"
+    ],
+    "primary_chunk": "12",
+    "secondary_chunks": [],
+    "category": "Academic Policies",
+    "tier_level": 1,
+    "department": "Academic Affairs",
+    "notes": "Expected docs academic_integrity_policy.pdf and course_syllabus_guidelines.pdf not in corpus. late_assignment_policy.pdf covers the topic."
+  },
+  {
+    "question": "What are the requirements for declaring a minor?",
+    "relevant_documents": [
+      "major_declaration_policy.pdf"
+    ],
+    "relevant_chunks": [
+      "14"
+    ],
+    "expected_documents": [
+      "major_declaration_policy.pdf"
+    ],
+    "expected_chunk_ids": [
+      "14"
+    ],
+    "all_document_chunks": [
+      "14"
+    ],
+    "primary_chunk": "14",
+    "secondary_chunks": [],
+    "category": "Academic Policies",
+    "tier_level": 1,
+    "department": "Registrar",
+    "notes": "Expected docs declaration_of_minor_form.pdf and academic_programs_catalog.pdf not in corpus. major_declaration_policy.pdf covers declaring/changing majors (most relevant available)."
+  },
+  {
+    "question": "What is the policy on final exam scheduling conflicts?",
+    "relevant_documents": [
+      "exam_conflict_resolution.pdf"
+    ],
+    "relevant_chunks": [
+      "8"
+    ],
+    "expected_documents": [
+      "exam_conflict_resolution.pdf"
+    ],
+    "expected_chunk_ids": [
+      "8"
+    ],
+    "all_document_chunks": [
+      "8"
+    ],
+    "primary_chunk": "8",
+    "secondary_chunks": [],
+    "category": "Examinations",
+    "tier_level": 1,
+    "department": "Registrar",
+    "notes": "Expected docs exam_scheduling_policy.pdf and registrar_office_guide.pdf not in corpus. exam_conflict_resolution.pdf covers the topic."
+  },
+  {
+    "question": "What is the policy on academic probation?",
+    "relevant_documents": [
+      "academic_standing_policy.pdf",
+      "student_handbook.pdf"
+    ],
+    "relevant_chunks": [
+      "3",
+      "18"
+    ],
+    "expected_documents": [
+      "academic_standing_policy.pdf",
+      "student_handbook.pdf"
+    ],
+    "expected_chunk_ids": [
+      "3",
+      "18"
+    ],
+    "all_document_chunks": [
+      "18",
+      "3"
+    ],
+    "primary_chunk": "3",
+    "secondary_chunks": [
+      "18"
+    ],
+    "category": "Academic Policies",
+    "tier_level": 1,
+    "department": "Academic Affairs"
+  }
+]

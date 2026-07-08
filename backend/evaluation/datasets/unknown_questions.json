@@ -1,0 +1,62 @@
+[
+  {
+    "question": "Who won the FIFA World Cup in 2022?",
+    "expected_answer": "Information not found in the university knowledge base."
+  },
+  {
+    "question": "What is quantum gravity?",
+    "expected_answer": "Information not found in the university knowledge base."
+  },
+  {
+    "question": "Who is the president of Mars?",
+    "expected_answer": "Information not found in the university knowledge base."
+  },
+  {
+    "question": "What is the population of Tokyo?",
+    "expected_answer": "Information not found in the university knowledge base."
+  },
+  {
+    "question": "How do I bake a chocolate cake?",
+    "expected_answer": "Information not found in the university knowledge base."
+  },
+  {
+    "question": "What is the latest iPhone model?",
+    "expected_answer": "Information not found in the university knowledge base."
+  },
+  {
+    "question": "Who won the Nobel Prize in Physics in 2023?",
+    "expected_answer": "Information not found in the university knowledge base."
+  },
+  {
+    "question": "What is the capital of Australia?",
+    "expected_answer": "Information not found in the university knowledge base."
+  },
+  {
+    "question": "How do I fix a leaking faucet?",
+    "expected_answer": "Information not found in the university knowledge base."
+  },
+  {
+    "question": "What is the meaning of life?",
+    "expected_answer": "Information not found in the university knowledge base."
+  },
+  {
+    "question": "What is the current stock price of Apple?",
+    "expected_answer": "Information not found in the university knowledge base."
+  },
+  {
+    "question": "How do I train for a marathon?",
+    "expected_answer": "Information not found in the university knowledge base."
+  },
+  {
+    "question": "What is the tallest building in the world?",
+    "expected_answer": "Information not found in the university knowledge base."
+  },
+  {
+    "question": "Who is the CEO of Tesla?",
+    "expected_answer": "Information not found in the university knowledge base."
+  },
+  {
+    "question": "What is the boiling point of water?",
+    "expected_answer": "Information not found in the university knowledge base."
+  }
+]

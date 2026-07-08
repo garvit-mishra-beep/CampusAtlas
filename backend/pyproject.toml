@@ -9,6 +9,17 @@ dependencies = [
     "pydantic>=2.5.0",
     "sqlalchemy>=2.0.0",
     "python-dotenv>=1.0.0",
+    "python-multipart>=0.0.6",
+    "temporalio>=1.13.0",
+    "unstructured[all]>=0.10.0",
+    "sentence-transformers>=2.2.2",
+    "qdrant-client>=1.6.0",
+    "python-magic>=0.4.27",
+    "numpy>=1.24.0",
+    "torch>=2.0.0",
+    "nltk>=3.8.1",
+    "rank-bm25>=0.2.2",
+    "alembic>=1.13.0",
 ]
 
 [project.optional-dependencies]
@@ -19,11 +30,8 @@ dev = [
     "black>=23.0.0",
     "ruff>=0.1.0",
     "mypy>=1.0.0",
+    "alembic>=1.13.0",
 ]
-
-[build-system]
-requires = ["setuptools>=61.0"]
-build-backend = "setuptools.build_meta"
 
 [tool.black]
 line-length = 88
@@ -39,3 +47,7 @@ target-version = "py312"
 python_version = "3.12"
 warn_return_any = true
 warn_unused_configs = false
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

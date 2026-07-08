@@ -1,0 +1,82 @@
+[
+  {
+    "question": "What are the research opportunities for undergraduate students in the Biology department?",
+    "expected_documents": [
+      "undergraduate_research_guide.pdf",
+      "biology_department_research.pdf"
+    ],
+    "expected_sections": [
+      "Undergraduate Research Opportunities",
+      "Biology Research Programs"
+    ],
+    "should_not_contain_department": ["Physics", "Chemistry", "Engineering"],
+    "should_not_contain_tier_higher_than": 2,
+    "category": "Governance",
+    "tier_level": 2,
+    "department": "Biology"
+  },
+  {
+    "question": "What are the graduate-level course requirements for the Physics PhD program?",
+    "expected_documents": [
+      "physics_graduate_handbook.pdf",
+      "graduate_catalog.pdf"
+    ],
+    "expected_sections": [
+      "Graduate Course Requirements",
+      "PhD Program Requirements"
+    ],
+    "should_not_contain_department": ["English", "History", "Art"],
+    "should_not_contain_tier_higher_than": 3,
+    "category": "Governance",
+    "tier_level": 3,
+    "department": "Physics"
+  },
+  {
+    "question": "What are the admission requirements for the freshman engineering program?",
+    "expected_documents": [
+      "engineering_admissions_guide.pdf",
+      "undergraduate_catalog.pdf"
+    ],
+    "expected_sections": [
+      "Engineering Admissions",
+      "Freshman Requirements"
+    ],
+    "should_not_contain_department": ["Medicine", "Law", "Business"],
+    "should_not_contain_tier_higher_than": 1,
+    "category": "Governance",
+    "tier_level": 1,
+    "department": "Engineering"
+  },
+  {
+    "question": "What is the process for international students to obtain work authorization?",
+    "expected_documents": [
+      "international_student_employment.pdf",
+      "isss_employment_guide.pdf"
+    ],
+    "expected_sections": [
+      "Employment Eligibility",
+      "Work Authorization"
+    ],
+    "should_not_contain_department": ["Athletics", "Facilities", "Dining Services"],
+    "should_not_contain_tier_higher_than": 2,
+    "category": "Governance",
+    "tier_level": 2,
+    "department": "International Student Services"
+  },
+  {
+    "question": "What are the requirements for campus security officer positions?",
+    "expected_documents": [
+      "campus_security_employment.pdf",
+      "public_safety_jobs.pdf"
+    ],
+    "expected_sections": [
+      "Security Employment",
+      "Public Safety Roles"
+    ],
+    "should_not_contain_department": ["Academic Affairs", "Library", "Health Services"],
+    "should_not_contain_tier_higher_than": 1,
+    "category": "Governance",
+    "tier_level": 1,
+    "department": "Campus Safety"
+  }
+]

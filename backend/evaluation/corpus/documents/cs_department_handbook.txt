@@ -1,0 +1,31 @@
+Department of Computer Science Student Handbook 2023-2024
+
+Computer Science Admissions
+
+Admission to the Computer Science major requires completion of the university's general admission requirements plus additional criteria specific to the department. Students must complete prerequisite courses in introductory programming (CS 1101 and CS 1102), discrete mathematics (MATH 2201), and calculus (MATH 2101 and MATH 2102) with a grade of B or better in each course.
+
+The Computer Science department recommends that incoming freshmen have prior programming experience in at least one high-level language such as Python, Java, or C++. Students without programming experience should enroll in CS 1100 Introduction to Computing during their first semester.
+
+Transfer students seeking admission to the Computer Science major must have a minimum GPA of 3.0 in all computer science and mathematics coursework. A maximum of 60 transfer credits may be applied to the degree program.
+
+Degree Requirements
+
+The Bachelor of Science in Computer Science requires 126 credit hours as follows: General Education Core (42 credits), Computer Science Core (42 credits), Mathematics Requirements (18 credits), Technical Electives (15 credits), and Free Electives (9 credits). Students must maintain a minimum GPA of 2.5 in all computer science courses to remain in good standing within the major.
+
+The Computer Science core curriculum includes the following courses: CS 2100 Data Structures and Algorithms, CS 2200 Computer Organization and Architecture, CS 3100 Operating Systems, CS 3200 Programming Languages, CS 3300 Software Engineering, CS 3400 Database Systems, CS 4100 Computer Networks, CS 4200 Senior Capstone Project, and CS 4300 Ethics in Computing.
+
+Laboratory Policies
+
+The department maintains three computer laboratories for student use. Lab A is open 24 hours for students enrolled in CS courses. Lab B is reserved for scheduled classes and lab sessions. Lab C provides specialized hardware for robotics and embedded systems projects. All labs require valid university ID for access.
+
+Academic Advising
+
+Each CS major is assigned a faculty advisor based on declared concentration area. Students should meet with their advisor at least once per semester before registration. Advising holds are placed on student accounts and must be cleared by the advisor before registration access is granted.
+
+Research Opportunities
+
+Undergraduate students are encouraged to participate in faculty research projects. The department offers undergraduate research assistant positions, independent study courses, and a summer research fellowship program. Students must have completed at least 60 credit hours and maintain a GPA of 3.3 or higher to participate.
+
+Internship Program
+
+The department coordinates internship opportunities with local technology companies. Internships may be taken for academic credit through CS 4900 Internship in Computer Science. A maximum of 6 credit hours from internships may be applied to the degree program. Internship positions require approval from the department chair and must be related to the student's area of study.

@@ -1,0 +1,3006 @@
+[
+  {
+    "question": "What are the admission requirements for the Computer Science undergraduate program?",
+    "relevant_documents": [
+      "undergraduate_catalog_2023-2024.pdf",
+      "cs_department_handbook.pdf",
+      "academic_catalog.pdf"
+    ],
+    "relevant_chunks": [
+      "7",
+      "22",
+      "24"
+    ],
+    "expected_documents": [
+      "undergraduate_catalog_2023-2024.pdf",
+      "cs_department_handbook.pdf",
+      "academic_catalog.pdf"
+    ],
+    "expected_chunk_ids": [
+      "7",
+      "22",
+      "24"
+    ],
+    "all_document_chunks": [
+      "7",
+      "22",
+      "23",
+      "24"
+    ],
+    "primary_chunk": "22",
+    "secondary_chunks": [
+      "7",
+      "24"
+    ],
+    "category": "Admissions",
+    "tier_level": 1,
+    "department": "Computer Science"
+  },
+  {
+    "question": "What is the minimum GPA required for freshman admission to the university?",
+    "relevant_documents": [
+      "undergraduate_catalog_2023-2024.pdf"
+    ],
+    "relevant_chunks": [
+      "22"
+    ],
+    "expected_documents": [
+      "undergraduate_catalog_2023-2024.pdf"
+    ],
+    "expected_chunk_ids": [
+      "22"
+    ],
+    "all_document_chunks": [
+      "22",
+      "23"
+    ],
+    "primary_chunk": "22",
+    "secondary_chunks": [],
+    "category": "Admissions",
+    "tier_level": 1,
+    "department": "Admissions"
+  },
+  {
+    "question": "What standardized tests are required for undergraduate admission?",
+    "relevant_documents": [
+      "undergraduate_catalog_2023-2024.pdf"
+    ],
+    "relevant_chunks": [
+      "22"
+    ],
+    "expected_documents": [
+      "undergraduate_catalog_2023-2024.pdf"
+    ],
+    "expected_chunk_ids": [
+      "22"
+    ],
+    "all_document_chunks": [
+      "22",
+      "23"
+    ],
+    "primary_chunk": "22",
+    "secondary_chunks": [],
+    "category": "Admissions",
+    "tier_level": 1,
+    "department": "Admissions"
+  },
+  {
+    "question": "What is the application deadline for fall semester admission?",
+    "relevant_documents": [
+      "undergraduate_catalog_2023-2024.pdf"
+    ],
+    "relevant_chunks": [
+      "22"
+    ],
+    "expected_documents": [
+      "undergraduate_catalog_2023-2024.pdf"
+    ],
+    "expected_chunk_ids": [
+      "22"
+    ],
+    "all_document_chunks": [
+      "22",
+      "23"
+    ],
+    "primary_chunk": "22",
+    "secondary_chunks": [],
+    "category": "Admissions",
+    "tier_level": 1,
+    "department": "Admissions"
+  },
+  {
+    "question": "What are the admission requirements for transfer students?",
+    "relevant_documents": [
+      "undergraduate_catalog_2023-2024.pdf"
+    ],
+    "relevant_chunks": [
+      "19",
+      "22"
+    ],
+    "expected_documents": [
+      "undergraduate_catalog_2023-2024.pdf"
+    ],
+    "expected_chunk_ids": [
+      "19",
+      "22"
+    ],
+    "all_document_chunks": [
+      "22",
+      "23"
+    ],
+    "primary_chunk": "22",
+    "secondary_chunks": [
+      "19"
+    ],
+    "category": "Admissions",
+    "tier_level": 1,
+    "department": "Admissions"
+  },
+  {
+    "question": "What are the English proficiency requirements for international applicants?",
+    "relevant_documents": [
+      "undergraduate_catalog_2023-2024.pdf",
+      "international_student_services.pdf"
+    ],
+    "relevant_chunks": [
+      "22",
+      "40"
+    ],
+    "expected_documents": [
+      "undergraduate_catalog_2023-2024.pdf",
+      "international_student_services.pdf"
+    ],
+    "expected_chunk_ids": [
+      "22",
+      "40"
+    ],
+    "all_document_chunks": [
+      "22",
+      "23",
+      "40"
+    ],
+    "primary_chunk": "22",
+    "secondary_chunks": [
+      "40"
+    ],
+    "category": "Admissions",
+    "tier_level": 1,
+    "department": "International"
+  },
+  {
+    "question": "What is the TOEFL score requirement for international undergraduate applicants?",
+    "relevant_documents": [
+      "undergraduate_catalog_2023-2024.pdf"
+    ],
+    "relevant_chunks": [
+      "22"
+    ],
+    "expected_documents": [
+      "undergraduate_catalog_2023-2024.pdf"
+    ],
+    "expected_chunk_ids": [
+      "22"
+    ],
+    "all_document_chunks": [
+      "22",
+      "23"
+    ],
+    "primary_chunk": "22",
+    "secondary_chunks": [],
+    "category": "Admissions",
+    "tier_level": 1,
+    "department": "International"
+  },
+  {
+    "question": "What are the requirements for graduate school admission?",
+    "relevant_documents": [
+      "graduate_admissions_guide.pdf"
+    ],
+    "relevant_chunks": [
+      "41"
+    ],
+    "expected_documents": [
+      "graduate_admissions_guide.pdf"
+    ],
+    "expected_chunk_ids": [
+      "41"
+    ],
+    "all_document_chunks": [
+      "41"
+    ],
+    "primary_chunk": "41",
+    "secondary_chunks": [],
+    "category": "Admissions",
+    "tier_level": 1,
+    "department": "Graduate"
+  },
+  {
+    "question": "What graduate programs does the university offer?",
+    "relevant_documents": [
+      "graduate_admissions_guide.pdf"
+    ],
+    "relevant_chunks": [
+      "41"
+    ],
+    "expected_documents": [
+      "graduate_admissions_guide.pdf"
+    ],
+    "expected_chunk_ids": [
+      "41"
+    ],
+    "all_document_chunks": [
+      "41"
+    ],
+    "primary_chunk": "41",
+    "secondary_chunks": [],
+    "category": "Admissions",
+    "tier_level": 1,
+    "department": "Graduate"
+  },
+  {
+    "question": "What is the graduate application fee and are there waivers?",
+    "relevant_documents": [
+      "graduate_admissions_guide.pdf"
+    ],
+    "relevant_chunks": [
+      "41"
+    ],
+    "expected_documents": [
+      "graduate_admissions_guide.pdf"
+    ],
+    "expected_chunk_ids": [
+      "41"
+    ],
+    "all_document_chunks": [
+      "41"
+    ],
+    "primary_chunk": "41",
+    "secondary_chunks": [],
+    "category": "Admissions",
+    "tier_level": 1,
+    "department": "Graduate"
+  },
+  {
+    "question": "What is the deadline for graduate school applications?",
+    "relevant_documents": [
+      "graduate_admissions_guide.pdf"
+    ],
+    "relevant_chunks": [
+      "41"
+    ],
+    "expected_documents": [
+      "graduate_admissions_guide.pdf"
+    ],
+    "expected_chunk_ids": [
+      "41"
+    ],
+    "all_document_chunks": [
+      "41"
+    ],
+    "primary_chunk": "41",
+    "secondary_chunks": [],
+    "category": "Admissions",
+    "tier_level": 1,
+    "department": "Graduate"
+  },
+  {
+    "question": "Are graduate assistantships available and how do I apply?",
+    "relevant_documents": [
+      "graduate_admissions_guide.pdf"
+    ],
+    "relevant_chunks": [
+      "41"
+    ],
+    "expected_documents": [
+      "graduate_admissions_guide.pdf"
+    ],
+    "expected_chunk_ids": [
+      "41"
+    ],
+    "all_document_chunks": [
+      "41"
+    ],
+    "primary_chunk": "41",
+    "secondary_chunks": [],
+    "category": "Admissions",
+    "tier_level": 1,
+    "department": "Graduate"
+  },
+  {
+    "question": "What is the GRE requirement for graduate programs?",
+    "relevant_documents": [
+      "graduate_admissions_guide.pdf"
+    ],
+    "relevant_chunks": [
+      "41"
+    ],
+    "expected_documents": [
+      "graduate_admissions_guide.pdf"
+    ],
+    "expected_chunk_ids": [
+      "41"
+    ],
+    "all_document_chunks": [
+      "41"
+    ],
+    "primary_chunk": "41",
+    "secondary_chunks": [],
+    "category": "Admissions",
+    "tier_level": 1,
+    "department": "Graduate"
+  },
+  {
+    "question": "What is the minimum attendance requirement for undergraduate courses?",
+    "relevant_documents": [
+      "attendance_policy.pdf",
+      "academic_regulations.pdf"
+    ],
+    "relevant_chunks": [
+      "1",
+      "4"
+    ],
+    "expected_documents": [
+      "attendance_policy.pdf",
+      "academic_regulations.pdf"
+    ],
+    "expected_chunk_ids": [
+      "1",
+      "4"
+    ],
+    "all_document_chunks": [
+      "1",
+      "4"
+    ],
+    "primary_chunk": "4",
+    "secondary_chunks": [
+      "1"
+    ],
+    "category": "Attendance",
+    "tier_level": 1,
+    "department": "Academic Affairs"
+  },
+  {
+    "question": "What percentage of classes must I attend to receive credit?",
+    "relevant_documents": [
+      "attendance_policy.pdf"
+    ],
+    "relevant_chunks": [
+      "4"
+    ],
+    "expected_documents": [
+      "attendance_policy.pdf"
+    ],
+    "expected_chunk_ids": [
+      "4"
+    ],
+    "all_document_chunks": [
+      "4"
+    ],
+    "primary_chunk": "4",
+    "secondary_chunks": [],
+    "category": "Attendance",
+    "tier_level": 1,
+    "department": "Academic Affairs"
+  },
+  {
+    "question": "What constitutes an excused absence?",
+    "relevant_documents": [
+      "attendance_policy.pdf"
+    ],
+    "relevant_chunks": [
+      "4"
+    ],
+    "expected_documents": [
+      "attendance_policy.pdf"
+    ],
+    "expected_chunk_ids": [
+      "4"
+    ],
+    "all_document_chunks": [
+      "4"
+    ],
+    "primary_chunk": "4",
+    "secondary_chunks": [],
+    "category": "Attendance",
+    "tier_level": 1,
+    "department": "Academic Affairs"
+  },
+  {
+    "question": "How do I document an excused absence?",
+    "relevant_documents": [
+      "attendance_policy.pdf"
+    ],
+    "relevant_chunks": [
+      "4"
+    ],
+    "expected_documents": [
+      "attendance_policy.pdf"
+    ],
+    "expected_chunk_ids": [
+      "4"
+    ],
+    "all_document_chunks": [
+      "4"
+    ],
+    "primary_chunk": "4",
+    "secondary_chunks": [],
+    "category": "Attendance",
+    "tier_level": 1,
+    "department": "Academic Affairs"
+  },
+  {
+    "question": "What happens if I exceed the maximum number of unexcused absences?",
+    "relevant_documents": [
+      "attendance_policy.pdf"
+    ],
+    "relevant_chunks": [
+      "4"
+    ],
+    "expected_documents": [
+      "attendance_policy.pdf"
+    ],
+    "expected_chunk_ids": [
+      "4"
+    ],
+    "all_document_chunks": [
+      "4"
+    ],
+    "primary_chunk": "4",
+    "secondary_chunks": [],
+    "category": "Attendance",
+    "tier_level": 1,
+    "department": "Academic Affairs"
+  },
+  {
+    "question": "Can instructors set stricter attendance policies than the university minimum?",
+    "relevant_documents": [
+      "attendance_policy.pdf"
+    ],
+    "relevant_chunks": [
+      "4"
+    ],
+    "expected_documents": [
+      "attendance_policy.pdf"
+    ],
+    "expected_chunk_ids": [
+      "4"
+    ],
+    "all_document_chunks": [
+      "4"
+    ],
+    "primary_chunk": "4",
+    "secondary_chunks": [],
+    "category": "Attendance",
+    "tier_level": 1,
+    "department": "Academic Affairs"
+  },
+  {
+    "question": "What happens to my grade if I stop attending class without withdrawing?",
+    "relevant_documents": [
+      "academic_regulations.pdf"
+    ],
+    "relevant_chunks": [
+      "1"
+    ],
+    "expected_documents": [
+      "academic_regulations.pdf"
+    ],
+    "expected_chunk_ids": [
+      "1"
+    ],
+    "all_document_chunks": [
+      "1"
+    ],
+    "primary_chunk": "1",
+    "secondary_chunks": [],
+    "category": "Attendance",
+    "tier_level": 1,
+    "department": "Academic Affairs"
+  },
+  {
+    "question": "How many absences are allowed for a class that meets three times per week?",
+    "relevant_documents": [
+      "academic_regulations.pdf"
+    ],
+    "relevant_chunks": [
+      "1"
+    ],
+    "expected_documents": [
+      "academic_regulations.pdf"
+    ],
+    "expected_chunk_ids": [
+      "1"
+    ],
+    "all_document_chunks": [
+      "1"
+    ],
+    "primary_chunk": "1",
+    "secondary_chunks": [],
+    "category": "Attendance",
+    "tier_level": 1,
+    "department": "Academic Affairs"
+  },
+  {
+    "question": "What types of scholarships are available at the university?",
+    "relevant_documents": [
+      "scholarship_guide.pdf",
+      "financial_aid_guide.pdf"
+    ],
+    "relevant_chunks": [
+      "9",
+      "35"
+    ],
+    "expected_documents": [
+      "scholarship_guide.pdf",
+      "financial_aid_guide.pdf"
+    ],
+    "expected_chunk_ids": [
+      "9",
+      "35"
+    ],
+    "all_document_chunks": [
+      "9",
+      "35"
+    ],
+    "primary_chunk": "35",
+    "secondary_chunks": [
+      "9"
+    ],
+    "category": "Scholarships",
+    "tier_level": 1,
+    "department": "Financial Aid"
+  },
+  {
+    "question": "What is the Presidential Scholarship and how do I qualify?",
+    "relevant_documents": [
+      "scholarship_guide.pdf"
+    ],
+    "relevant_chunks": [
+      "35"
+    ],
+    "expected_documents": [
+      "scholarship_guide.pdf"
+    ],
+    "expected_chunk_ids": [
+      "35"
+    ],
+    "all_document_chunks": [
+      "35"
+    ],
+    "primary_chunk": "35",
+    "secondary_chunks": [],
+    "category": "Scholarships",
+    "tier_level": 1,
+    "department": "Financial Aid"
+  },
+  {
+    "question": "What is the Dean's Scholarship and what are the renewal requirements?",
+    "relevant_documents": [
+      "scholarship_guide.pdf"
+    ],
+    "relevant_chunks": [
+      "35"
+    ],
+    "expected_documents": [
+      "scholarship_guide.pdf"
+    ],
+    "expected_chunk_ids": [
+      "35"
+    ],
+    "all_document_chunks": [
+      "35"
+    ],
+    "primary_chunk": "35",
+    "secondary_chunks": [],
+    "category": "Scholarships",
+    "tier_level": 1,
+    "department": "Financial Aid"
+  },
+  {
+    "question": "How do I apply for departmental scholarships?",
+    "relevant_documents": [
+      "scholarship_guide.pdf"
+    ],
+    "relevant_chunks": [
+      "35"
+    ],
+    "expected_documents": [
+      "scholarship_guide.pdf"
+    ],
+    "expected_chunk_ids": [
+      "35"
+    ],
+    "all_document_chunks": [
+      "35"
+    ],
+    "primary_chunk": "35",
+    "secondary_chunks": [],
+    "category": "Scholarships",
+    "tier_level": 1,
+    "department": "Financial Aid"
+  },
+  {
+    "question": "What GPA do I need to maintain to keep my scholarship?",
+    "relevant_documents": [
+      "scholarship_guide.pdf"
+    ],
+    "relevant_chunks": [
+      "35"
+    ],
+    "expected_documents": [
+      "scholarship_guide.pdf"
+    ],
+    "expected_chunk_ids": [
+      "35"
+    ],
+    "all_document_chunks": [
+      "35"
+    ],
+    "primary_chunk": "35",
+    "secondary_chunks": [],
+    "category": "Scholarships",
+    "tier_level": 1,
+    "department": "Financial Aid"
+  },
+  {
+    "question": "When is the scholarship application deadline?",
+    "relevant_documents": [
+      "scholarship_guide.pdf"
+    ],
+    "relevant_chunks": [
+      "35"
+    ],
+    "expected_documents": [
+      "scholarship_guide.pdf"
+    ],
+    "expected_chunk_ids": [
+      "35"
+    ],
+    "all_document_chunks": [
+      "35"
+    ],
+    "primary_chunk": "35",
+    "secondary_chunks": [],
+    "category": "Scholarships",
+    "tier_level": 1,
+    "department": "Financial Aid"
+  },
+  {
+    "question": "What is the Federal Work-Study Program and how do I qualify?",
+    "relevant_documents": [
+      "work_study_program.pdf"
+    ],
+    "relevant_chunks": [
+      "44"
+    ],
+    "expected_documents": [
+      "work_study_program.pdf"
+    ],
+    "expected_chunk_ids": [
+      "44"
+    ],
+    "all_document_chunks": [
+      "44"
+    ],
+    "primary_chunk": "44",
+    "secondary_chunks": [],
+    "category": "Scholarships",
+    "tier_level": 1,
+    "department": "Financial Aid"
+  },
+  {
+    "question": "How many hours per week can I work through work-study?",
+    "relevant_documents": [
+      "work_study_program.pdf"
+    ],
+    "relevant_chunks": [
+      "44"
+    ],
+    "expected_documents": [
+      "work_study_program.pdf"
+    ],
+    "expected_chunk_ids": [
+      "44"
+    ],
+    "all_document_chunks": [
+      "44"
+    ],
+    "primary_chunk": "44",
+    "secondary_chunks": [],
+    "category": "Scholarships",
+    "tier_level": 1,
+    "department": "Financial Aid"
+  },
+  {
+    "question": "How do I find a work-study position on campus?",
+    "relevant_documents": [
+      "work_study_program.pdf"
+    ],
+    "relevant_chunks": [
+      "44"
+    ],
+    "expected_documents": [
+      "work_study_program.pdf"
+    ],
+    "expected_chunk_ids": [
+      "44"
+    ],
+    "all_document_chunks": [
+      "44"
+    ],
+    "primary_chunk": "44",
+    "secondary_chunks": [],
+    "category": "Scholarships",
+    "tier_level": 1,
+    "department": "Financial Aid"
+  },
+  {
+    "question": "Is there a scholarship for transfer students?",
+    "relevant_documents": [
+      "scholarship_guide.pdf"
+    ],
+    "relevant_chunks": [
+      "35"
+    ],
+    "expected_documents": [
+      "scholarship_guide.pdf"
+    ],
+    "expected_chunk_ids": [
+      "35"
+    ],
+    "all_document_chunks": [
+      "35"
+    ],
+    "primary_chunk": "35",
+    "secondary_chunks": [],
+    "category": "Scholarships",
+    "tier_level": 1,
+    "department": "Financial Aid"
+  },
+  {
+    "question": "Are there scholarships available for continuing students?",
+    "relevant_documents": [
+      "scholarship_guide.pdf"
+    ],
+    "relevant_chunks": [
+      "35"
+    ],
+    "expected_documents": [
+      "scholarship_guide.pdf"
+    ],
+    "expected_chunk_ids": [
+      "35"
+    ],
+    "all_document_chunks": [
+      "35"
+    ],
+    "primary_chunk": "35",
+    "secondary_chunks": [],
+    "category": "Scholarships",
+    "tier_level": 1,
+    "department": "Financial Aid"
+  },
+  {
+    "question": "What documents are needed for a scholarship application?",
+    "relevant_documents": [
+      "scholarship_guide.pdf"
+    ],
+    "relevant_chunks": [
+      "35"
+    ],
+    "expected_documents": [
+      "scholarship_guide.pdf"
+    ],
+    "expected_chunk_ids": [
+      "35"
+    ],
+    "all_document_chunks": [
+      "35"
+    ],
+    "primary_chunk": "35",
+    "secondary_chunks": [],
+    "category": "Scholarships",
+    "tier_level": 1,
+    "department": "Financial Aid"
+  },
+  {
+    "question": "What is the tuition payment deadline for the fall semester?",
+    "relevant_documents": [
+      "tuition_and_fees.pdf",
+      "billing_calendar.pdf"
+    ],
+    "relevant_chunks": [
+      "5",
+      "20"
+    ],
+    "expected_documents": [
+      "tuition_and_fees.pdf",
+      "billing_calendar.pdf"
+    ],
+    "expected_chunk_ids": [
+      "5",
+      "20"
+    ],
+    "all_document_chunks": [
+      "5",
+      "20"
+    ],
+    "primary_chunk": "20",
+    "secondary_chunks": [
+      "5"
+    ],
+    "category": "Fees",
+    "tier_level": 3,
+    "department": "Bursar"
+  },
+  {
+    "question": "How much is tuition for in-state undergraduate students?",
+    "relevant_documents": [
+      "tuition_and_fees.pdf"
+    ],
+    "relevant_chunks": [
+      "20"
+    ],
+    "expected_documents": [
+      "tuition_and_fees.pdf"
+    ],
+    "expected_chunk_ids": [
+      "20"
+    ],
+    "all_document_chunks": [
+      "20"
+    ],
+    "primary_chunk": "20",
+    "secondary_chunks": [],
+    "category": "Fees",
+    "tier_level": 1,
+    "department": "Bursar"
+  },
+  {
+    "question": "What is the cost of tuition for out-of-state students?",
+    "relevant_documents": [
+      "tuition_and_fees.pdf"
+    ],
+    "relevant_chunks": [
+      "20"
+    ],
+    "expected_documents": [
+      "tuition_and_fees.pdf"
+    ],
+    "expected_chunk_ids": [
+      "20"
+    ],
+    "all_document_chunks": [
+      "20"
+    ],
+    "primary_chunk": "20",
+    "secondary_chunks": [],
+    "category": "Fees",
+    "tier_level": 1,
+    "department": "Bursar"
+  },
+  {
+    "question": "What mandatory fees do I have to pay each semester?",
+    "relevant_documents": [
+      "tuition_and_fees.pdf"
+    ],
+    "relevant_chunks": [
+      "20"
+    ],
+    "expected_documents": [
+      "tuition_and_fees.pdf"
+    ],
+    "expected_chunk_ids": [
+      "20"
+    ],
+    "all_document_chunks": [
+      "20"
+    ],
+    "primary_chunk": "20",
+    "secondary_chunks": [],
+    "category": "Fees",
+    "tier_level": 1,
+    "department": "Bursar"
+  },
+  {
+    "question": "How much does on-campus housing cost per semester?",
+    "relevant_documents": [
+      "tuition_and_fees.pdf"
+    ],
+    "relevant_chunks": [
+      "20"
+    ],
+    "expected_documents": [
+      "tuition_and_fees.pdf"
+    ],
+    "expected_chunk_ids": [
+      "20"
+    ],
+    "all_document_chunks": [
+      "20"
+    ],
+    "primary_chunk": "20",
+    "secondary_chunks": [],
+    "category": "Fees",
+    "tier_level": 1,
+    "department": "Bursar"
+  },
+  {
+    "question": "What payment methods does the university accept?",
+    "relevant_documents": [
+      "billing_calendar.pdf"
+    ],
+    "relevant_chunks": [
+      "5"
+    ],
+    "expected_documents": [
+      "billing_calendar.pdf"
+    ],
+    "expected_chunk_ids": [
+      "5"
+    ],
+    "all_document_chunks": [
+      "5"
+    ],
+    "primary_chunk": "5",
+    "secondary_chunks": [],
+    "category": "Fees",
+    "tier_level": 1,
+    "department": "Bursar"
+  },
+  {
+    "question": "Does the university offer a monthly payment plan?",
+    "relevant_documents": [
+      "billing_calendar.pdf",
+      "tuition_and_fees.pdf"
+    ],
+    "relevant_chunks": [
+      "5",
+      "20"
+    ],
+    "expected_documents": [
+      "billing_calendar.pdf",
+      "tuition_and_fees.pdf"
+    ],
+    "expected_chunk_ids": [
+      "5",
+      "20"
+    ],
+    "all_document_chunks": [
+      "5",
+      "20"
+    ],
+    "primary_chunk": "5",
+    "secondary_chunks": [
+      "20"
+    ],
+    "category": "Fees",
+    "tier_level": 1,
+    "department": "Bursar"
+  },
+  {
+    "question": "What is the late payment fee for overdue tuition?",
+    "relevant_documents": [
+      "tuition_and_fees.pdf"
+    ],
+    "relevant_chunks": [
+      "20"
+    ],
+    "expected_documents": [
+      "tuition_and_fees.pdf"
+    ],
+    "expected_chunk_ids": [
+      "20"
+    ],
+    "all_document_chunks": [
+      "20"
+    ],
+    "primary_chunk": "20",
+    "secondary_chunks": [],
+    "category": "Fees",
+    "tier_level": 1,
+    "department": "Bursar"
+  },
+  {
+    "question": "What is the tuition refund policy if I withdraw from a course?",
+    "relevant_documents": [
+      "refund_policy.pdf"
+    ],
+    "relevant_chunks": [
+      "43"
+    ],
+    "expected_documents": [
+      "refund_policy.pdf"
+    ],
+    "expected_chunk_ids": [
+      "43"
+    ],
+    "all_document_chunks": [
+      "43"
+    ],
+    "primary_chunk": "43",
+    "secondary_chunks": [],
+    "category": "Fees",
+    "tier_level": 1,
+    "department": "Bursar"
+  },
+  {
+    "question": "How long does it take to receive a tuition refund?",
+    "relevant_documents": [
+      "refund_policy.pdf"
+    ],
+    "relevant_chunks": [
+      "43"
+    ],
+    "expected_documents": [
+      "refund_policy.pdf"
+    ],
+    "expected_chunk_ids": [
+      "43"
+    ],
+    "all_document_chunks": [
+      "43"
+    ],
+    "primary_chunk": "43",
+    "secondary_chunks": [],
+    "category": "Fees",
+    "tier_level": 1,
+    "department": "Bursar"
+  },
+  {
+    "question": "Are housing and meal plan charges refundable?",
+    "relevant_documents": [
+      "refund_policy.pdf"
+    ],
+    "relevant_chunks": [
+      "43"
+    ],
+    "expected_documents": [
+      "refund_policy.pdf"
+    ],
+    "expected_chunk_ids": [
+      "43"
+    ],
+    "all_document_chunks": [
+      "43"
+    ],
+    "primary_chunk": "43",
+    "secondary_chunks": [],
+    "category": "Fees",
+    "tier_level": 1,
+    "department": "Bursar"
+  },
+  {
+    "question": "What fees are non-refundable at the university?",
+    "relevant_documents": [
+      "refund_policy.pdf"
+    ],
+    "relevant_chunks": [
+      "43"
+    ],
+    "expected_documents": [
+      "refund_policy.pdf"
+    ],
+    "expected_chunk_ids": [
+      "43"
+    ],
+    "all_document_chunks": [
+      "43"
+    ],
+    "primary_chunk": "43",
+    "secondary_chunks": [],
+    "category": "Fees",
+    "tier_level": 1,
+    "department": "Bursar"
+  },
+  {
+    "question": "How do I apply for on-campus housing?",
+    "relevant_documents": [
+      "housing_guide.pdf",
+      "residential_life_handbook.pdf"
+    ],
+    "relevant_chunks": [
+      "10",
+      "17"
+    ],
+    "expected_documents": [
+      "housing_guide.pdf",
+      "residential_life_handbook.pdf"
+    ],
+    "expected_chunk_ids": [
+      "10",
+      "17"
+    ],
+    "all_document_chunks": [
+      "10",
+      "17"
+    ],
+    "primary_chunk": "10",
+    "secondary_chunks": [
+      "17"
+    ],
+    "category": "Hostel",
+    "tier_level": 1,
+    "department": "Residential Life"
+  },
+  {
+    "question": "What types of on-campus housing are available?",
+    "relevant_documents": [
+      "housing_guide.pdf"
+    ],
+    "relevant_chunks": [
+      "10"
+    ],
+    "expected_documents": [
+      "housing_guide.pdf"
+    ],
+    "expected_chunk_ids": [
+      "10"
+    ],
+    "all_document_chunks": [
+      "10"
+    ],
+    "primary_chunk": "10",
+    "secondary_chunks": [],
+    "category": "Hostel",
+    "tier_level": 1,
+    "department": "Residential Life"
+  },
+  {
+    "question": "Is housing guaranteed for first-year students?",
+    "relevant_documents": [
+      "housing_guide.pdf"
+    ],
+    "relevant_chunks": [
+      "10"
+    ],
+    "expected_documents": [
+      "housing_guide.pdf"
+    ],
+    "expected_chunk_ids": [
+      "10"
+    ],
+    "all_document_chunks": [
+      "10"
+    ],
+    "primary_chunk": "10",
+    "secondary_chunks": [],
+    "category": "Hostel",
+    "tier_level": 1,
+    "department": "Residential Life"
+  },
+  {
+    "question": "How much is the housing deposit and is it refundable?",
+    "relevant_documents": [
+      "housing_guide.pdf",
+      "residential_life_handbook.pdf"
+    ],
+    "relevant_chunks": [
+      "10",
+      "17"
+    ],
+    "expected_documents": [
+      "housing_guide.pdf",
+      "residential_life_handbook.pdf"
+    ],
+    "expected_chunk_ids": [
+      "10",
+      "17"
+    ],
+    "all_document_chunks": [
+      "10",
+      "17"
+    ],
+    "primary_chunk": "10",
+    "secondary_chunks": [
+      "17"
+    ],
+    "category": "Hostel",
+    "tier_level": 1,
+    "department": "Residential Life"
+  },
+  {
+    "question": "When is the housing application deadline?",
+    "relevant_documents": [
+      "housing_guide.pdf"
+    ],
+    "relevant_chunks": [
+      "10"
+    ],
+    "expected_documents": [
+      "housing_guide.pdf"
+    ],
+    "expected_chunk_ids": [
+      "10"
+    ],
+    "all_document_chunks": [
+      "10"
+    ],
+    "primary_chunk": "10",
+    "secondary_chunks": [],
+    "category": "Hostel",
+    "tier_level": 1,
+    "department": "Residential Life"
+  },
+  {
+    "question": "How does the roommate matching system work?",
+    "relevant_documents": [
+      "residential_life_handbook.pdf",
+      "housing_guide.pdf"
+    ],
+    "relevant_chunks": [
+      "10",
+      "17"
+    ],
+    "expected_documents": [
+      "residential_life_handbook.pdf",
+      "housing_guide.pdf"
+    ],
+    "expected_chunk_ids": [
+      "10",
+      "17"
+    ],
+    "all_document_chunks": [
+      "10",
+      "17"
+    ],
+    "primary_chunk": "17",
+    "secondary_chunks": [
+      "10"
+    ],
+    "category": "Hostel",
+    "tier_level": 1,
+    "department": "Residential Life"
+  },
+  {
+    "question": "What are the quiet hours in the residence halls?",
+    "relevant_documents": [
+      "residential_life_handbook.pdf"
+    ],
+    "relevant_chunks": [
+      "17"
+    ],
+    "expected_documents": [
+      "residential_life_handbook.pdf"
+    ],
+    "expected_chunk_ids": [
+      "17"
+    ],
+    "all_document_chunks": [
+      "17"
+    ],
+    "primary_chunk": "17",
+    "secondary_chunks": [],
+    "category": "Hostel",
+    "tier_level": 1,
+    "department": "Residential Life"
+  },
+  {
+    "question": "Can I request a room change and when?",
+    "relevant_documents": [
+      "residential_life_handbook.pdf",
+      "housing_guide.pdf"
+    ],
+    "relevant_chunks": [
+      "10",
+      "17"
+    ],
+    "expected_documents": [
+      "residential_life_handbook.pdf",
+      "housing_guide.pdf"
+    ],
+    "expected_chunk_ids": [
+      "10",
+      "17"
+    ],
+    "all_document_chunks": [
+      "10",
+      "17"
+    ],
+    "primary_chunk": "17",
+    "secondary_chunks": [
+      "10"
+    ],
+    "category": "Hostel",
+    "tier_level": 1,
+    "department": "Residential Life"
+  },
+  {
+    "question": "What is the housing cancellation policy?",
+    "relevant_documents": [
+      "residential_life_handbook.pdf"
+    ],
+    "relevant_chunks": [
+      "17"
+    ],
+    "expected_documents": [
+      "residential_life_handbook.pdf"
+    ],
+    "expected_chunk_ids": [
+      "17"
+    ],
+    "all_document_chunks": [
+      "17"
+    ],
+    "primary_chunk": "17",
+    "secondary_chunks": [],
+    "category": "Hostel",
+    "tier_level": 1,
+    "department": "Residential Life"
+  },
+  {
+    "question": "What are the guest policies in on-campus housing?",
+    "relevant_documents": [
+      "residential_life_handbook.pdf"
+    ],
+    "relevant_chunks": [
+      "17"
+    ],
+    "expected_documents": [
+      "residential_life_handbook.pdf"
+    ],
+    "expected_chunk_ids": [
+      "17"
+    ],
+    "all_document_chunks": [
+      "17"
+    ],
+    "primary_chunk": "17",
+    "secondary_chunks": [],
+    "category": "Hostel",
+    "tier_level": 1,
+    "department": "Residential Life"
+  },
+  {
+    "question": "What is the policy on final exam scheduling conflicts?",
+    "relevant_documents": [
+      "exam_conflict_resolution.pdf",
+      "exam_scheduling_policy.pdf"
+    ],
+    "relevant_chunks": [
+      "8",
+      "32"
+    ],
+    "expected_documents": [
+      "exam_conflict_resolution.pdf",
+      "exam_scheduling_policy.pdf"
+    ],
+    "expected_chunk_ids": [
+      "8",
+      "32"
+    ],
+    "all_document_chunks": [
+      "8",
+      "32"
+    ],
+    "primary_chunk": "8",
+    "secondary_chunks": [
+      "32"
+    ],
+    "category": "Examinations",
+    "tier_level": 1,
+    "department": "Registrar"
+  },
+  {
+    "question": "When is the final examination period each semester?",
+    "relevant_documents": [
+      "exam_scheduling_policy.pdf",
+      "academic_calendar.pdf"
+    ],
+    "relevant_chunks": [
+      "0",
+      "32"
+    ],
+    "expected_documents": [
+      "exam_scheduling_policy.pdf",
+      "academic_calendar.pdf"
+    ],
+    "expected_chunk_ids": [
+      "0",
+      "32"
+    ],
+    "all_document_chunks": [
+      "0",
+      "32"
+    ],
+    "primary_chunk": "32",
+    "secondary_chunks": [
+      "0"
+    ],
+    "category": "Examinations",
+    "tier_level": 1,
+    "department": "Registrar"
+  },
+  {
+    "question": "How long are final examinations?",
+    "relevant_documents": [
+      "exam_scheduling_policy.pdf"
+    ],
+    "relevant_chunks": [
+      "32"
+    ],
+    "expected_documents": [
+      "exam_scheduling_policy.pdf"
+    ],
+    "expected_chunk_ids": [
+      "32"
+    ],
+    "all_document_chunks": [
+      "32"
+    ],
+    "primary_chunk": "32",
+    "secondary_chunks": [],
+    "category": "Examinations",
+    "tier_level": 1,
+    "department": "Registrar"
+  },
+  {
+    "question": "What happens if I miss a final exam?",
+    "relevant_documents": [
+      "exam_scheduling_policy.pdf",
+      "exam_conflict_resolution.pdf"
+    ],
+    "relevant_chunks": [
+      "8",
+      "32"
+    ],
+    "expected_documents": [
+      "exam_scheduling_policy.pdf",
+      "exam_conflict_resolution.pdf"
+    ],
+    "expected_chunk_ids": [
+      "8",
+      "32"
+    ],
+    "all_document_chunks": [
+      "8",
+      "32"
+    ],
+    "primary_chunk": "32",
+    "secondary_chunks": [
+      "8"
+    ],
+    "category": "Examinations",
+    "tier_level": 1,
+    "department": "Registrar"
+  },
+  {
+    "question": "How do I request an alternate exam time for a conflict?",
+    "relevant_documents": [
+      "exam_conflict_resolution.pdf"
+    ],
+    "relevant_chunks": [
+      "8"
+    ],
+    "expected_documents": [
+      "exam_conflict_resolution.pdf"
+    ],
+    "expected_chunk_ids": [
+      "8"
+    ],
+    "all_document_chunks": [
+      "8"
+    ],
+    "primary_chunk": "8",
+    "secondary_chunks": [],
+    "category": "Examinations",
+    "tier_level": 1,
+    "department": "Registrar"
+  },
+  {
+    "question": "How do I appeal a course grade?",
+    "relevant_documents": [
+      "grade_appeal_policy.pdf"
+    ],
+    "relevant_chunks": [
+      "36"
+    ],
+    "expected_documents": [
+      "grade_appeal_policy.pdf"
+    ],
+    "expected_chunk_ids": [
+      "36"
+    ],
+    "all_document_chunks": [
+      "36"
+    ],
+    "primary_chunk": "36",
+    "secondary_chunks": [],
+    "category": "Examinations",
+    "tier_level": 1,
+    "department": "Academic Affairs"
+  },
+  {
+    "question": "What are the grounds for a grade appeal?",
+    "relevant_documents": [
+      "grade_appeal_policy.pdf"
+    ],
+    "relevant_chunks": [
+      "36"
+    ],
+    "expected_documents": [
+      "grade_appeal_policy.pdf"
+    ],
+    "expected_chunk_ids": [
+      "36"
+    ],
+    "all_document_chunks": [
+      "36"
+    ],
+    "primary_chunk": "36",
+    "secondary_chunks": [],
+    "category": "Examinations",
+    "tier_level": 1,
+    "department": "Academic Affairs"
+  },
+  {
+    "question": "What is the deadline for filing a grade appeal?",
+    "relevant_documents": [
+      "grade_appeal_policy.pdf"
+    ],
+    "relevant_chunks": [
+      "36"
+    ],
+    "expected_documents": [
+      "grade_appeal_policy.pdf"
+    ],
+    "expected_chunk_ids": [
+      "36"
+    ],
+    "all_document_chunks": [
+      "36"
+    ],
+    "primary_chunk": "36",
+    "secondary_chunks": [],
+    "category": "Examinations",
+    "tier_level": 1,
+    "department": "Academic Affairs"
+  },
+  {
+    "question": "What is the process for resolving an exam conflict?",
+    "relevant_documents": [
+      "exam_conflict_resolution.pdf"
+    ],
+    "relevant_chunks": [
+      "8"
+    ],
+    "expected_documents": [
+      "exam_conflict_resolution.pdf"
+    ],
+    "expected_chunk_ids": [
+      "8"
+    ],
+    "all_document_chunks": [
+      "8"
+    ],
+    "primary_chunk": "8",
+    "secondary_chunks": [],
+    "category": "Examinations",
+    "tier_level": 1,
+    "department": "Registrar"
+  },
+  {
+    "question": "What qualifies as an exam conflict that can be rescheduled?",
+    "relevant_documents": [
+      "exam_conflict_resolution.pdf"
+    ],
+    "relevant_chunks": [
+      "8"
+    ],
+    "expected_documents": [
+      "exam_conflict_resolution.pdf"
+    ],
+    "expected_chunk_ids": [
+      "8"
+    ],
+    "all_document_chunks": [
+      "8"
+    ],
+    "primary_chunk": "8",
+    "secondary_chunks": [],
+    "category": "Examinations",
+    "tier_level": 1,
+    "department": "Registrar"
+  },
+  {
+    "question": "How are make-up exams handled for excused absences?",
+    "relevant_documents": [
+      "exam_scheduling_policy.pdf"
+    ],
+    "relevant_chunks": [
+      "32"
+    ],
+    "expected_documents": [
+      "exam_scheduling_policy.pdf"
+    ],
+    "expected_chunk_ids": [
+      "32"
+    ],
+    "all_document_chunks": [
+      "32"
+    ],
+    "primary_chunk": "32",
+    "secondary_chunks": [],
+    "category": "Examinations",
+    "tier_level": 1,
+    "department": "Registrar"
+  },
+  {
+    "question": "Can I take a final exam early?",
+    "relevant_documents": [
+      "exam_scheduling_policy.pdf"
+    ],
+    "relevant_chunks": [
+      "32"
+    ],
+    "expected_documents": [
+      "exam_scheduling_policy.pdf"
+    ],
+    "expected_chunk_ids": [
+      "32"
+    ],
+    "all_document_chunks": [
+      "32"
+    ],
+    "primary_chunk": "32",
+    "secondary_chunks": [],
+    "category": "Examinations",
+    "tier_level": 1,
+    "department": "Registrar"
+  },
+  {
+    "question": "When does the fall semester begin and end?",
+    "relevant_documents": [
+      "academic_calendar.pdf"
+    ],
+    "relevant_chunks": [
+      "0"
+    ],
+    "expected_documents": [
+      "academic_calendar.pdf"
+    ],
+    "expected_chunk_ids": [
+      "0"
+    ],
+    "all_document_chunks": [
+      "0"
+    ],
+    "primary_chunk": "0",
+    "secondary_chunks": [],
+    "category": "Academic Calendar",
+    "tier_level": 1,
+    "department": "Registrar"
+  },
+  {
+    "question": "When are spring break and fall break?",
+    "relevant_documents": [
+      "academic_calendar.pdf"
+    ],
+    "relevant_chunks": [
+      "0"
+    ],
+    "expected_documents": [
+      "academic_calendar.pdf"
+    ],
+    "expected_chunk_ids": [
+      "0"
+    ],
+    "all_document_chunks": [
+      "0"
+    ],
+    "primary_chunk": "0",
+    "secondary_chunks": [],
+    "category": "Academic Calendar",
+    "tier_level": 1,
+    "department": "Registrar"
+  },
+  {
+    "question": "When is the last day to add or drop courses without penalty?",
+    "relevant_documents": [
+      "academic_calendar.pdf",
+      "registration_guidelines.pdf"
+    ],
+    "relevant_chunks": [
+      "0",
+      "16"
+    ],
+    "expected_documents": [
+      "academic_calendar.pdf",
+      "registration_guidelines.pdf"
+    ],
+    "expected_chunk_ids": [
+      "0",
+      "16"
+    ],
+    "all_document_chunks": [
+      "0",
+      "16"
+    ],
+    "primary_chunk": "0",
+    "secondary_chunks": [
+      "16"
+    ],
+    "category": "Academic Calendar",
+    "tier_level": 1,
+    "department": "Registrar"
+  },
+  {
+    "question": "When are summer sessions held?",
+    "relevant_documents": [
+      "academic_calendar.pdf"
+    ],
+    "relevant_chunks": [
+      "0"
+    ],
+    "expected_documents": [
+      "academic_calendar.pdf"
+    ],
+    "expected_chunk_ids": [
+      "0"
+    ],
+    "all_document_chunks": [
+      "0"
+    ],
+    "primary_chunk": "0",
+    "secondary_chunks": [],
+    "category": "Academic Calendar",
+    "tier_level": 1,
+    "department": "Registrar"
+  },
+  {
+    "question": "When is the last day to withdraw from courses in the spring?",
+    "relevant_documents": [
+      "academic_calendar.pdf"
+    ],
+    "relevant_chunks": [
+      "0"
+    ],
+    "expected_documents": [
+      "academic_calendar.pdf"
+    ],
+    "expected_chunk_ids": [
+      "0"
+    ],
+    "all_document_chunks": [
+      "0"
+    ],
+    "primary_chunk": "0",
+    "secondary_chunks": [],
+    "category": "Academic Calendar",
+    "tier_level": 1,
+    "department": "Registrar"
+  },
+  {
+    "question": "When are final grades posted?",
+    "relevant_documents": [
+      "academic_calendar.pdf"
+    ],
+    "relevant_chunks": [
+      "0"
+    ],
+    "expected_documents": [
+      "academic_calendar.pdf"
+    ],
+    "expected_chunk_ids": [
+      "0"
+    ],
+    "all_document_chunks": [
+      "0"
+    ],
+    "primary_chunk": "0",
+    "secondary_chunks": [],
+    "category": "Academic Calendar",
+    "tier_level": 1,
+    "department": "Registrar"
+  },
+  {
+    "question": "When does registration begin for the spring semester?",
+    "relevant_documents": [
+      "academic_calendar.pdf"
+    ],
+    "relevant_chunks": [
+      "0"
+    ],
+    "expected_documents": [
+      "academic_calendar.pdf"
+    ],
+    "expected_chunk_ids": [
+      "0"
+    ],
+    "all_document_chunks": [
+      "0"
+    ],
+    "primary_chunk": "0",
+    "secondary_chunks": [],
+    "category": "Academic Calendar",
+    "tier_level": 1,
+    "department": "Registrar"
+  },
+  {
+    "question": "When is commencement each year?",
+    "relevant_documents": [
+      "academic_calendar.pdf"
+    ],
+    "relevant_chunks": [
+      "0"
+    ],
+    "expected_documents": [
+      "academic_calendar.pdf"
+    ],
+    "expected_chunk_ids": [
+      "0"
+    ],
+    "all_document_chunks": [
+      "0"
+    ],
+    "primary_chunk": "0",
+    "secondary_chunks": [],
+    "category": "Academic Calendar",
+    "tier_level": 1,
+    "department": "Registrar"
+  },
+  {
+    "question": "What is the deadline for dropping a course without academic penalty?",
+    "relevant_documents": [
+      "academic_calendar.pdf",
+      "registration_guidelines.pdf",
+      "course_withdrawal_policy.pdf",
+      "academic_regulations.pdf"
+    ],
+    "relevant_chunks": [
+      "0",
+      "1",
+      "6",
+      "16"
+    ],
+    "expected_documents": [
+      "academic_calendar.pdf",
+      "registration_guidelines.pdf",
+      "course_withdrawal_policy.pdf",
+      "academic_regulations.pdf"
+    ],
+    "expected_chunk_ids": [
+      "0",
+      "1",
+      "6",
+      "16"
+    ],
+    "all_document_chunks": [
+      "0",
+      "1",
+      "6",
+      "16"
+    ],
+    "primary_chunk": "0",
+    "secondary_chunks": [
+      "1",
+      "6",
+      "16"
+    ],
+    "category": "Academic Policies",
+    "tier_level": 1,
+    "department": "Registrar"
+  },
+  {
+    "question": "What are the requirements for satisfactory academic progress?",
+    "relevant_documents": [
+      "academic_standing_policy.pdf",
+      "student_handbook.pdf"
+    ],
+    "relevant_chunks": [
+      "3",
+      "18"
+    ],
+    "expected_documents": [
+      "academic_standing_policy.pdf",
+      "student_handbook.pdf"
+    ],
+    "expected_chunk_ids": [
+      "3",
+      "18"
+    ],
+    "all_document_chunks": [
+      "3",
+      "18"
+    ],
+    "primary_chunk": "3",
+    "secondary_chunks": [
+      "18"
+    ],
+    "category": "Academic Policies",
+    "tier_level": 1,
+    "department": "Academic Affairs"
+  },
+  {
+    "question": "How many credits are required to graduate with a bachelor's degree?",
+    "relevant_documents": [
+      "undergraduate_catalog_2023-2024.pdf",
+      "degree_requirements.pdf",
+      "academic_catalog.pdf"
+    ],
+    "relevant_chunks": [
+      "23",
+      "24",
+      "30"
+    ],
+    "expected_documents": [
+      "undergraduate_catalog_2023-2024.pdf",
+      "degree_requirements.pdf",
+      "academic_catalog.pdf"
+    ],
+    "expected_chunk_ids": [
+      "23",
+      "24",
+      "30"
+    ],
+    "all_document_chunks": [
+      "22",
+      "23",
+      "24",
+      "30"
+    ],
+    "primary_chunk": "30",
+    "secondary_chunks": [
+      "23",
+      "24"
+    ],
+    "category": "Academic Policies",
+    "tier_level": 1,
+    "department": "Registrar"
+  },
+  {
+    "question": "What is the policy on late assignment submissions?",
+    "relevant_documents": [
+      "late_assignment_policy.pdf",
+      "course_syllabus_guidelines.pdf",
+      "academic_integrity_policy.pdf"
+    ],
+    "relevant_chunks": [
+      "12",
+      "25",
+      "28"
+    ],
+    "expected_documents": [
+      "late_assignment_policy.pdf",
+      "course_syllabus_guidelines.pdf",
+      "academic_integrity_policy.pdf"
+    ],
+    "expected_chunk_ids": [
+      "12",
+      "25",
+      "28"
+    ],
+    "all_document_chunks": [
+      "12",
+      "25",
+      "28"
+    ],
+    "primary_chunk": "12",
+    "secondary_chunks": [
+      "25",
+      "28"
+    ],
+    "category": "Academic Policies",
+    "tier_level": 1,
+    "department": "Academic Affairs"
+  },
+  {
+    "question": "What are the requirements for declaring a minor?",
+    "relevant_documents": [
+      "declaration_of_minor_form.pdf",
+      "academic_programs_catalog.pdf"
+    ],
+    "relevant_chunks": [
+      "26",
+      "29"
+    ],
+    "expected_documents": [
+      "declaration_of_minor_form.pdf",
+      "academic_programs_catalog.pdf"
+    ],
+    "expected_chunk_ids": [
+      "26",
+      "29"
+    ],
+    "all_document_chunks": [
+      "26",
+      "29"
+    ],
+    "primary_chunk": "29",
+    "secondary_chunks": [
+      "26"
+    ],
+    "category": "Academic Policies",
+    "tier_level": 1,
+    "department": "Registrar"
+  },
+  {
+    "question": "What is the policy on academic probation?",
+    "relevant_documents": [
+      "academic_standing_policy.pdf",
+      "student_handbook.pdf"
+    ],
+    "relevant_chunks": [
+      "3",
+      "18"
+    ],
+    "expected_documents": [
+      "academic_standing_policy.pdf",
+      "student_handbook.pdf"
+    ],
+    "expected_chunk_ids": [
+      "3",
+      "18"
+    ],
+    "all_document_chunks": [
+      "3",
+      "18"
+    ],
+    "primary_chunk": "3",
+    "secondary_chunks": [
+      "18"
+    ],
+    "category": "Academic Policies",
+    "tier_level": 1,
+    "department": "Academic Affairs"
+  },
+  {
+    "question": "What GPA is required for good academic standing?",
+    "relevant_documents": [
+      "academic_standing_policy.pdf",
+      "student_handbook.pdf"
+    ],
+    "relevant_chunks": [
+      "3",
+      "18"
+    ],
+    "expected_documents": [
+      "academic_standing_policy.pdf",
+      "student_handbook.pdf"
+    ],
+    "expected_chunk_ids": [
+      "3",
+      "18"
+    ],
+    "all_document_chunks": [
+      "3",
+      "18"
+    ],
+    "primary_chunk": "3",
+    "secondary_chunks": [
+      "18"
+    ],
+    "category": "Academic Policies",
+    "tier_level": 1,
+    "department": "Academic Affairs"
+  },
+  {
+    "question": "What is the minimum credit completion rate for satisfactory progress?",
+    "relevant_documents": [
+      "academic_standing_policy.pdf"
+    ],
+    "relevant_chunks": [
+      "3"
+    ],
+    "expected_documents": [
+      "academic_standing_policy.pdf"
+    ],
+    "expected_chunk_ids": [
+      "3"
+    ],
+    "all_document_chunks": [
+      "3"
+    ],
+    "primary_chunk": "3",
+    "secondary_chunks": [],
+    "category": "Academic Policies",
+    "tier_level": 1,
+    "department": "Academic Affairs"
+  },
+  {
+    "question": "What happens if I am placed on academic warning?",
+    "relevant_documents": [
+      "academic_standing_policy.pdf"
+    ],
+    "relevant_chunks": [
+      "3"
+    ],
+    "expected_documents": [
+      "academic_standing_policy.pdf"
+    ],
+    "expected_chunk_ids": [
+      "3"
+    ],
+    "all_document_chunks": [
+      "3"
+    ],
+    "primary_chunk": "3",
+    "secondary_chunks": [],
+    "category": "Academic Policies",
+    "tier_level": 1,
+    "department": "Academic Affairs"
+  },
+  {
+    "question": "How do I petition for reinstatement after academic suspension?",
+    "relevant_documents": [
+      "academic_reinstatement.pdf"
+    ],
+    "relevant_chunks": [
+      "2"
+    ],
+    "expected_documents": [
+      "academic_reinstatement.pdf"
+    ],
+    "expected_chunk_ids": [
+      "2"
+    ],
+    "all_document_chunks": [
+      "2"
+    ],
+    "primary_chunk": "2",
+    "secondary_chunks": [],
+    "category": "Academic Policies",
+    "tier_level": 1,
+    "department": "Academic Affairs"
+  },
+  {
+    "question": "What is the course withdrawal policy and deadlines?",
+    "relevant_documents": [
+      "course_withdrawal_policy.pdf",
+      "academic_regulations.pdf"
+    ],
+    "relevant_chunks": [
+      "1",
+      "6"
+    ],
+    "expected_documents": [
+      "course_withdrawal_policy.pdf",
+      "academic_regulations.pdf"
+    ],
+    "expected_chunk_ids": [
+      "1",
+      "6"
+    ],
+    "all_document_chunks": [
+      "1",
+      "6"
+    ],
+    "primary_chunk": "6",
+    "secondary_chunks": [
+      "1"
+    ],
+    "category": "Academic Policies",
+    "tier_level": 1,
+    "department": "Registrar"
+  },
+  {
+    "question": "What is the difference between dropping and withdrawing from a course?",
+    "relevant_documents": [
+      "course_withdrawal_policy.pdf"
+    ],
+    "relevant_chunks": [
+      "6"
+    ],
+    "expected_documents": [
+      "course_withdrawal_policy.pdf"
+    ],
+    "expected_chunk_ids": [
+      "6"
+    ],
+    "all_document_chunks": [
+      "6"
+    ],
+    "primary_chunk": "6",
+    "secondary_chunks": [],
+    "category": "Academic Policies",
+    "tier_level": 1,
+    "department": "Registrar"
+  },
+  {
+    "question": "What constitutes academic dishonesty according to university policy?",
+    "relevant_documents": [
+      "academic_integrity_policy.pdf",
+      "student_code_of_conduct.pdf"
+    ],
+    "relevant_chunks": [
+      "25",
+      "37"
+    ],
+    "expected_documents": [
+      "academic_integrity_policy.pdf",
+      "student_code_of_conduct.pdf"
+    ],
+    "expected_chunk_ids": [
+      "25",
+      "37"
+    ],
+    "all_document_chunks": [
+      "25",
+      "37"
+    ],
+    "primary_chunk": "25",
+    "secondary_chunks": [
+      "37"
+    ],
+    "category": "Academic Policies",
+    "tier_level": 1,
+    "department": "Academic Affairs"
+  },
+  {
+    "question": "What are the penalties for plagiarism?",
+    "relevant_documents": [
+      "academic_integrity_policy.pdf"
+    ],
+    "relevant_chunks": [
+      "25"
+    ],
+    "expected_documents": [
+      "academic_integrity_policy.pdf"
+    ],
+    "expected_chunk_ids": [
+      "25"
+    ],
+    "all_document_chunks": [
+      "25"
+    ],
+    "primary_chunk": "25",
+    "secondary_chunks": [],
+    "category": "Academic Policies",
+    "tier_level": 1,
+    "department": "Academic Affairs"
+  },
+  {
+    "question": "What is the process for reporting an academic integrity violation?",
+    "relevant_documents": [
+      "academic_integrity_policy.pdf"
+    ],
+    "relevant_chunks": [
+      "25"
+    ],
+    "expected_documents": [
+      "academic_integrity_policy.pdf"
+    ],
+    "expected_chunk_ids": [
+      "25"
+    ],
+    "all_document_chunks": [
+      "25"
+    ],
+    "primary_chunk": "25",
+    "secondary_chunks": [],
+    "category": "Academic Policies",
+    "tier_level": 1,
+    "department": "Academic Affairs"
+  },
+  {
+    "question": "What are the consequences of multiple academic integrity violations?",
+    "relevant_documents": [
+      "academic_integrity_policy.pdf"
+    ],
+    "relevant_chunks": [
+      "25"
+    ],
+    "expected_documents": [
+      "academic_integrity_policy.pdf"
+    ],
+    "expected_chunk_ids": [
+      "25"
+    ],
+    "all_document_chunks": [
+      "25"
+    ],
+    "primary_chunk": "25",
+    "secondary_chunks": [],
+    "category": "Academic Policies",
+    "tier_level": 1,
+    "department": "Academic Affairs"
+  },
+  {
+    "question": "What types of conduct are prohibited under the Student Code of Conduct?",
+    "relevant_documents": [
+      "student_code_of_conduct.pdf"
+    ],
+    "relevant_chunks": [
+      "37"
+    ],
+    "expected_documents": [
+      "student_code_of_conduct.pdf"
+    ],
+    "expected_chunk_ids": [
+      "37"
+    ],
+    "all_document_chunks": [
+      "37"
+    ],
+    "primary_chunk": "37",
+    "secondary_chunks": [],
+    "category": "Academic Policies",
+    "tier_level": 1,
+    "department": "Student Affairs"
+  },
+  {
+    "question": "What sanctions can be imposed for violating the Code of Conduct?",
+    "relevant_documents": [
+      "student_code_of_conduct.pdf"
+    ],
+    "relevant_chunks": [
+      "37"
+    ],
+    "expected_documents": [
+      "student_code_of_conduct.pdf"
+    ],
+    "expected_chunk_ids": [
+      "37"
+    ],
+    "all_document_chunks": [
+      "37"
+    ],
+    "primary_chunk": "37",
+    "secondary_chunks": [],
+    "category": "Academic Policies",
+    "tier_level": 1,
+    "department": "Student Affairs"
+  },
+  {
+    "question": "How do I declare or change my major?",
+    "relevant_documents": [
+      "major_declaration_policy.pdf",
+      "academic_programs_catalog.pdf"
+    ],
+    "relevant_chunks": [
+      "14",
+      "26"
+    ],
+    "expected_documents": [
+      "major_declaration_policy.pdf",
+      "academic_programs_catalog.pdf"
+    ],
+    "expected_chunk_ids": [
+      "14",
+      "26"
+    ],
+    "all_document_chunks": [
+      "14",
+      "26"
+    ],
+    "primary_chunk": "14",
+    "secondary_chunks": [
+      "26"
+    ],
+    "category": "Academic Policies",
+    "tier_level": 1,
+    "department": "Registrar"
+  },
+  {
+    "question": "What are the requirements for transferring credits from another institution?",
+    "relevant_documents": [
+      "transfer_credit_policy.pdf"
+    ],
+    "relevant_chunks": [
+      "19"
+    ],
+    "expected_documents": [
+      "transfer_credit_policy.pdf"
+    ],
+    "expected_chunk_ids": [
+      "19"
+    ],
+    "all_document_chunks": [
+      "19"
+    ],
+    "primary_chunk": "19",
+    "secondary_chunks": [],
+    "category": "Academic Policies",
+    "tier_level": 1,
+    "department": "Registrar"
+  },
+  {
+    "question": "What are the library hours during finals week?",
+    "relevant_documents": [
+      "library_hours.pdf",
+      "library_services.pdf",
+      "student_handbook.pdf"
+    ],
+    "relevant_chunks": [
+      "13",
+      "18",
+      "33"
+    ],
+    "expected_documents": [
+      "library_hours.pdf",
+      "library_services.pdf",
+      "student_handbook.pdf"
+    ],
+    "expected_chunk_ids": [
+      "13",
+      "18",
+      "33"
+    ],
+    "all_document_chunks": [
+      "13",
+      "18",
+      "33"
+    ],
+    "primary_chunk": "33",
+    "secondary_chunks": [
+      "13",
+      "18"
+    ],
+    "category": "Student Services",
+    "tier_level": 1,
+    "department": "Library"
+  },
+  {
+    "question": "What is the process for requesting disability accommodations?",
+    "relevant_documents": [
+      "disability_services_guide.pdf",
+      "student_handbook.pdf"
+    ],
+    "relevant_chunks": [
+      "18",
+      "31"
+    ],
+    "expected_documents": [
+      "disability_services_guide.pdf",
+      "student_handbook.pdf"
+    ],
+    "expected_chunk_ids": [
+      "18",
+      "31"
+    ],
+    "all_document_chunks": [
+      "18",
+      "31"
+    ],
+    "primary_chunk": "31",
+    "secondary_chunks": [
+      "18"
+    ],
+    "category": "Student Services",
+    "tier_level": 1,
+    "department": "Disability Services"
+  },
+  {
+    "question": "What are the regular operating hours of the university library?",
+    "relevant_documents": [
+      "library_hours.pdf",
+      "library_services.pdf"
+    ],
+    "relevant_chunks": [
+      "13",
+      "33"
+    ],
+    "expected_documents": [
+      "library_hours.pdf",
+      "library_services.pdf"
+    ],
+    "expected_chunk_ids": [
+      "13",
+      "33"
+    ],
+    "all_document_chunks": [
+      "13",
+      "33"
+    ],
+    "primary_chunk": "33",
+    "secondary_chunks": [
+      "13"
+    ],
+    "category": "Student Services",
+    "tier_level": 1,
+    "department": "Library"
+  },
+  {
+    "question": "What tutoring services are available at the Academic Success Center?",
+    "relevant_documents": [
+      "tutoring_services.pdf",
+      "academic_services_guide.pdf"
+    ],
+    "relevant_chunks": [
+      "21",
+      "27"
+    ],
+    "expected_documents": [
+      "tutoring_services.pdf",
+      "academic_services_guide.pdf"
+    ],
+    "expected_chunk_ids": [
+      "21",
+      "27"
+    ],
+    "all_document_chunks": [
+      "21",
+      "27"
+    ],
+    "primary_chunk": "21",
+    "secondary_chunks": [
+      "27"
+    ],
+    "category": "Student Services",
+    "tier_level": 1,
+    "department": "Academic Services"
+  },
+  {
+    "question": "How do I schedule a tutoring appointment?",
+    "relevant_documents": [
+      "tutoring_services.pdf"
+    ],
+    "relevant_chunks": [
+      "21"
+    ],
+    "expected_documents": [
+      "tutoring_services.pdf"
+    ],
+    "expected_chunk_ids": [
+      "21"
+    ],
+    "all_document_chunks": [
+      "21"
+    ],
+    "primary_chunk": "21",
+    "secondary_chunks": [],
+    "category": "Student Services",
+    "tier_level": 1,
+    "department": "Academic Services"
+  },
+  {
+    "question": "What types of mental health services are available to students?",
+    "relevant_documents": [
+      "mental_health_resources.pdf"
+    ],
+    "relevant_chunks": [
+      "15"
+    ],
+    "expected_documents": [
+      "mental_health_resources.pdf"
+    ],
+    "expected_chunk_ids": [
+      "15"
+    ],
+    "all_document_chunks": [
+      "15"
+    ],
+    "primary_chunk": "15",
+    "secondary_chunks": [],
+    "category": "Student Services",
+    "tier_level": 1,
+    "department": "Health"
+  },
+  {
+    "question": "How do I access crisis mental health support?",
+    "relevant_documents": [
+      "mental_health_resources.pdf"
+    ],
+    "relevant_chunks": [
+      "15"
+    ],
+    "expected_documents": [
+      "mental_health_resources.pdf"
+    ],
+    "expected_chunk_ids": [
+      "15"
+    ],
+    "all_document_chunks": [
+      "15"
+    ],
+    "primary_chunk": "15",
+    "secondary_chunks": [],
+    "category": "Student Services",
+    "tier_level": 1,
+    "department": "Health"
+  },
+  {
+    "question": "What immunizations are required before enrolling?",
+    "relevant_documents": [
+      "immunization_policy.pdf"
+    ],
+    "relevant_chunks": [
+      "11"
+    ],
+    "expected_documents": [
+      "immunization_policy.pdf"
+    ],
+    "expected_chunk_ids": [
+      "11"
+    ],
+    "all_document_chunks": [
+      "11"
+    ],
+    "primary_chunk": "11",
+    "secondary_chunks": [],
+    "category": "Student Services",
+    "tier_level": 1,
+    "department": "Health"
+  },
+  {
+    "question": "Can I get an exemption from immunization requirements?",
+    "relevant_documents": [
+      "immunization_policy.pdf"
+    ],
+    "relevant_chunks": [
+      "11"
+    ],
+    "expected_documents": [
+      "immunization_policy.pdf"
+    ],
+    "expected_chunk_ids": [
+      "11"
+    ],
+    "all_document_chunks": [
+      "11"
+    ],
+    "primary_chunk": "11",
+    "secondary_chunks": [],
+    "category": "Student Services",
+    "tier_level": 1,
+    "department": "Health"
+  },
+  {
+    "question": "How do I register for courses each semester?",
+    "relevant_documents": [
+      "registration_guidelines.pdf"
+    ],
+    "relevant_chunks": [
+      "16"
+    ],
+    "expected_documents": [
+      "registration_guidelines.pdf"
+    ],
+    "expected_chunk_ids": [
+      "16"
+    ],
+    "all_document_chunks": [
+      "16"
+    ],
+    "primary_chunk": "16",
+    "secondary_chunks": [],
+    "category": "Student Services",
+    "tier_level": 1,
+    "department": "Registrar"
+  },
+  {
+    "question": "What services does the Registrar's Office provide?",
+    "relevant_documents": [
+      "registrar_office_guide.pdf"
+    ],
+    "relevant_chunks": [
+      "34"
+    ],
+    "expected_documents": [
+      "registrar_office_guide.pdf"
+    ],
+    "expected_chunk_ids": [
+      "34"
+    ],
+    "all_document_chunks": [
+      "34"
+    ],
+    "primary_chunk": "34",
+    "secondary_chunks": [],
+    "category": "Student Services",
+    "tier_level": 1,
+    "department": "Registrar"
+  },
+  {
+    "question": "How do I request an official transcript?",
+    "relevant_documents": [
+      "registrar_office_guide.pdf"
+    ],
+    "relevant_chunks": [
+      "34"
+    ],
+    "expected_documents": [
+      "registrar_office_guide.pdf"
+    ],
+    "expected_chunk_ids": [
+      "34"
+    ],
+    "all_document_chunks": [
+      "34"
+    ],
+    "primary_chunk": "34",
+    "secondary_chunks": [],
+    "category": "Student Services",
+    "tier_level": 1,
+    "department": "Registrar"
+  },
+  {
+    "question": "What career services are available to students?",
+    "relevant_documents": [
+      "career_development_guide.pdf"
+    ],
+    "relevant_chunks": [
+      "38"
+    ],
+    "expected_documents": [
+      "career_development_guide.pdf"
+    ],
+    "expected_chunk_ids": [
+      "38"
+    ],
+    "all_document_chunks": [
+      "38"
+    ],
+    "primary_chunk": "38",
+    "secondary_chunks": [],
+    "category": "Student Services",
+    "tier_level": 1,
+    "department": "Career Development"
+  },
+  {
+    "question": "How do I access the Handshake job portal?",
+    "relevant_documents": [
+      "career_development_guide.pdf"
+    ],
+    "relevant_chunks": [
+      "38"
+    ],
+    "expected_documents": [
+      "career_development_guide.pdf"
+    ],
+    "expected_chunk_ids": [
+      "38"
+    ],
+    "all_document_chunks": [
+      "38"
+    ],
+    "primary_chunk": "38",
+    "secondary_chunks": [],
+    "category": "Student Services",
+    "tier_level": 1,
+    "department": "Career Development"
+  },
+  {
+    "question": "When are the career fairs held?",
+    "relevant_documents": [
+      "career_development_guide.pdf"
+    ],
+    "relevant_chunks": [
+      "38"
+    ],
+    "expected_documents": [
+      "career_development_guide.pdf"
+    ],
+    "expected_chunk_ids": [
+      "38"
+    ],
+    "all_document_chunks": [
+      "38"
+    ],
+    "primary_chunk": "38",
+    "secondary_chunks": [],
+    "category": "Student Services",
+    "tier_level": 1,
+    "department": "Career Development"
+  },
+  {
+    "question": "How do I contact University Police in an emergency?",
+    "relevant_documents": [
+      "campus_safety_guide.pdf"
+    ],
+    "relevant_chunks": [
+      "39"
+    ],
+    "expected_documents": [
+      "campus_safety_guide.pdf"
+    ],
+    "expected_chunk_ids": [
+      "39"
+    ],
+    "all_document_chunks": [
+      "39"
+    ],
+    "primary_chunk": "39",
+    "secondary_chunks": [],
+    "category": "Student Services",
+    "tier_level": 1,
+    "department": "Safety"
+  },
+  {
+    "question": "What is the campus safety escort service?",
+    "relevant_documents": [
+      "campus_safety_guide.pdf"
+    ],
+    "relevant_chunks": [
+      "39"
+    ],
+    "expected_documents": [
+      "campus_safety_guide.pdf"
+    ],
+    "expected_chunk_ids": [
+      "39"
+    ],
+    "all_document_chunks": [
+      "39"
+    ],
+    "primary_chunk": "39",
+    "secondary_chunks": [],
+    "category": "Student Services",
+    "tier_level": 1,
+    "department": "Safety"
+  },
+  {
+    "question": "How do I report a crime on campus?",
+    "relevant_documents": [
+      "campus_safety_guide.pdf"
+    ],
+    "relevant_chunks": [
+      "39"
+    ],
+    "expected_documents": [
+      "campus_safety_guide.pdf"
+    ],
+    "expected_chunk_ids": [
+      "39"
+    ],
+    "all_document_chunks": [
+      "39"
+    ],
+    "primary_chunk": "39",
+    "secondary_chunks": [],
+    "category": "Student Services",
+    "tier_level": 1,
+    "department": "Safety"
+  },
+  {
+    "question": "What services are available for international students?",
+    "relevant_documents": [
+      "international_student_services.pdf"
+    ],
+    "relevant_chunks": [
+      "40"
+    ],
+    "expected_documents": [
+      "international_student_services.pdf"
+    ],
+    "expected_chunk_ids": [
+      "40"
+    ],
+    "all_document_chunks": [
+      "40"
+    ],
+    "primary_chunk": "40",
+    "secondary_chunks": [],
+    "category": "Student Services",
+    "tier_level": 1,
+    "department": "International"
+  },
+  {
+    "question": "What is Optional Practical Training and how do I apply?",
+    "relevant_documents": [
+      "international_student_services.pdf"
+    ],
+    "relevant_chunks": [
+      "40"
+    ],
+    "expected_documents": [
+      "international_student_services.pdf"
+    ],
+    "expected_chunk_ids": [
+      "40"
+    ],
+    "all_document_chunks": [
+      "40"
+    ],
+    "primary_chunk": "40",
+    "secondary_chunks": [],
+    "category": "Student Services",
+    "tier_level": 1,
+    "department": "International"
+  },
+  {
+    "question": "What is the minimum enrollment requirement for international students?",
+    "relevant_documents": [
+      "international_student_services.pdf"
+    ],
+    "relevant_chunks": [
+      "40"
+    ],
+    "expected_documents": [
+      "international_student_services.pdf"
+    ],
+    "expected_chunk_ids": [
+      "40"
+    ],
+    "all_document_chunks": [
+      "40"
+    ],
+    "primary_chunk": "40",
+    "secondary_chunks": [],
+    "category": "Student Services",
+    "tier_level": 1,
+    "department": "International"
+  },
+  {
+    "question": "What IT support services are available on campus?",
+    "relevant_documents": [
+      "it_services_guide.pdf"
+    ],
+    "relevant_chunks": [
+      "42"
+    ],
+    "expected_documents": [
+      "it_services_guide.pdf"
+    ],
+    "expected_chunk_ids": [
+      "42"
+    ],
+    "all_document_chunks": [
+      "42"
+    ],
+    "primary_chunk": "42",
+    "secondary_chunks": [],
+    "category": "Student Services",
+    "tier_level": 1,
+    "department": "IT"
+  },
+  {
+    "question": "How do I connect to the campus WiFi network?",
+    "relevant_documents": [
+      "it_services_guide.pdf"
+    ],
+    "relevant_chunks": [
+      "42"
+    ],
+    "expected_documents": [
+      "it_services_guide.pdf"
+    ],
+    "expected_chunk_ids": [
+      "42"
+    ],
+    "all_document_chunks": [
+      "42"
+    ],
+    "primary_chunk": "42",
+    "secondary_chunks": [],
+    "category": "Student Services",
+    "tier_level": 1,
+    "department": "IT"
+  },
+  {
+    "question": "What printing services are available for students?",
+    "relevant_documents": [
+      "it_services_guide.pdf"
+    ],
+    "relevant_chunks": [
+      "42"
+    ],
+    "expected_documents": [
+      "it_services_guide.pdf"
+    ],
+    "expected_chunk_ids": [
+      "42"
+    ],
+    "all_document_chunks": [
+      "42"
+    ],
+    "primary_chunk": "42",
+    "secondary_chunks": [],
+    "category": "Student Services",
+    "tier_level": 1,
+    "department": "IT"
+  },
+  {
+    "question": "How do I get help with technology issues on campus?",
+    "relevant_documents": [
+      "it_services_guide.pdf"
+    ],
+    "relevant_chunks": [
+      "42"
+    ],
+    "expected_documents": [
+      "it_services_guide.pdf"
+    ],
+    "expected_chunk_ids": [
+      "42"
+    ],
+    "all_document_chunks": [
+      "42"
+    ],
+    "primary_chunk": "42",
+    "secondary_chunks": [],
+    "category": "Student Services",
+    "tier_level": 1,
+    "department": "IT"
+  }
+]

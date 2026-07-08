@@ -1,0 +1,158 @@
+[
+  {
+    "question": "What are the admission requirements for the Computer Science undergraduate program?",
+    "expected_answer_contains": [
+      "minimum GPA of 3.0",
+      "SAT scores",
+      "mathematics preparation",
+      "programming experience"
+    ],
+    "category": "Admissions",
+    "tier_level": 1,
+    "department": "Computer Science"
+  },
+  {
+    "question": "What is the minimum attendance requirement for undergraduate courses?",
+    "expected_answer_contains": [
+      "75%",
+      "attend at least 75%",
+      "minimum attendance",
+      "75 percent"
+    ],
+    "category": "Attendance",
+    "tier_level": 1,
+    "department": "Academic Affairs"
+  },
+  {
+    "question": "What is the deadline for dropping a course without academic penalty?",
+    "expected_answer_contains": [
+      "end of week 8",
+      "eighth week",
+      "before midterm",
+      "drop deadline"
+    ],
+    "category": "Academic Policies",
+    "tier_level": 1,
+    "department": "Registrar"
+  },
+  {
+    "question": "What are the requirements for satisfactory academic progress?",
+    "expected_answer_contains": [
+      "minimum GPA",
+      "credit completion rate",
+      "2.0 GPA",
+      "67% completion"
+    ],
+    "category": "Academic Policies",
+    "tier_level": 1,
+    "department": "Academic Affairs"
+  },
+  {
+    "question": "What is the tuition payment deadline for the fall semester?",
+    "expected_answer_contains": [
+      "August 15",
+      "August 1st",
+      "mid-August",
+      "before classes start"
+    ],
+    "category": "Fee Policies",
+    "tier_level": 3,
+    "department": "Bursar's Office"
+  },
+  {
+    "question": "How do I apply for on-campus housing?",
+    "expected_answer_contains": [
+      "housing portal",
+      "deposit",
+      "application deadline",
+      "roommate matching"
+    ],
+    "category": "Campus Services",
+    "tier_level": 1,
+    "department": "Residential Life"
+  },
+  {
+    "question": "What are the library hours during finals week?",
+    "expected_answer_contains": [
+      "24 hours",
+      "extended hours",
+      "open 24/7",
+      "extended during finals"
+    ],
+    "category": "Campus Services",
+    "tier_level": 1,
+    "department": "Library"
+  },
+  {
+    "question": "What is the process for requesting disability accommodations?",
+    "expected_answer_contains": [
+      "disability services office",
+      "documentation",
+      "accommodation request",
+      "reasonable accommodations"
+    ],
+    "category": "Campus Services",
+    "tier_level": 1,
+    "department": "Disability Services"
+  },
+  {
+    "question": "How many credits are required to graduate with a bachelor's degree?",
+    "expected_answer_contains": [
+      "120 credits",
+      "120 semester hours",
+      "minimum of 120",
+      "120 credit hours"
+    ],
+    "category": "Academic Policies",
+    "tier_level": 1,
+    "department": "Registrar"
+  },
+  {
+    "question": "What is the policy on late assignment submissions?",
+    "expected_answer_contains": [
+      "late penalty",
+      "grade reduction",
+      "24 hours",
+      "percentage per day"
+    ],
+    "category": "Academic Policies",
+    "tier_level": 1,
+    "department": "Academic Affairs"
+  },
+  {
+    "question": "What are the requirements for declaring a minor?",
+    "expected_answer_contains": [
+      "minimum GPA",
+      "required courses",
+      "department approval",
+      "form submission"
+    ],
+    "category": "Academic Policies",
+    "tier_level": 1,
+    "department": "Registrar"
+  },
+  {
+    "question": "What is the policy on final exam scheduling conflicts?",
+    "expected_answer_contains": [
+      "exam conflict form",
+      "alternate time",
+      "schedule conflict",
+      "rescheduled exam"
+    ],
+    "category": "Examinations",
+    "tier_level": 1,
+    "department": "Registrar"
+  },
+  {
+    "question": "What is the policy on academic probation?",
+    "expected_answer_contains": [
+      "below 2.0 GPA",
+      "probationary status",
+      "improvement plan",
+      "academic warning"
+    ],
+    "category": "Academic Policies",
+    "tier_level": 1,
+    "department": "Academic Affairs"
+  }
+]

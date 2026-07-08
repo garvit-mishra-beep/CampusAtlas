@@ -1,0 +1,32 @@
+[
+  {
+    "query": "What are the admission requirements for the Computer Science undergraduate program?",
+    "expected_intent": "FACTUAL_LOOKUP",
+    "department": "Computer Science",
+    "tier_level": 1
+  },
+  {
+    "query": "Explain the theory of relativity in simple terms.",
+    "expected_intent": "CONCEPTUAL",
+    "department": "Physics",
+    "tier_level": 2
+  },
+  {
+    "query": "What is the deadline for tuition payment for the fall semester?",
+    "expected_intent": "ADMINISTRATIVE",
+    "department": "Administration",
+    "tier_level": 3
+  },
+  {
+    "query": "How do I apply for a research grant in the Biology department?",
+    "expected_intent": "ADMINISTRATIVE",
+    "department": "Biology",
+    "tier_level": 2
+  },
+  {
+    "query": "What is the capital of France?",
+    "expected_intent": "FACTUAL_LOOKUP",
+    "department": "Geography",
+    "tier_level": 1
+  }
+]

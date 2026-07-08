@@ -1,0 +1,124 @@
+[
+  {
+    "question": "What are the admission requirements for the Computer Science undergraduate program?",
+    "expected_chunk_ids": [
+      "26",
+      "9"
+    ],
+    "category": "Admissions",
+    "tier_level": 1,
+    "department": "Computer Science"
+  },
+  {
+    "question": "What is the minimum attendance requirement for undergraduate courses?",
+    "expected_chunk_ids": [
+      "1",
+      "6"
+    ],
+    "category": "Attendance",
+    "tier_level": 1,
+    "department": "Academic Affairs"
+  },
+  {
+    "question": "What is the deadline for dropping a course without academic penalty?",
+    "expected_chunk_ids": [
+      "0",
+      "19"
+    ],
+    "category": "Academic Policies",
+    "tier_level": 1,
+    "department": "Registrar"
+  },
+  {
+    "question": "What are the requirements for satisfactory academic progress?",
+    "expected_chunk_ids": [
+      "4"
+    ],
+    "category": "Academic Policies",
+    "tier_level": 1,
+    "department": "Academic Affairs"
+  },
+  {
+    "question": "What is the tuition payment deadline for the fall semester?",
+    "expected_chunk_ids": [
+      "24"
+    ],
+    "category": "Fee Policies",
+    "tier_level": 3,
+    "department": "Bursar's Office"
+  },
+  {
+    "question": "How do I apply for on-campus housing?",
+    "expected_chunk_ids": [
+      "12",
+      "20"
+    ],
+    "category": "Campus Services",
+    "tier_level": 1,
+    "department": "Residential Life"
+  },
+  {
+    "question": "What are the library hours during finals week?",
+    "expected_chunk_ids": [
+      "15"
+    ],
+    "category": "Campus Services",
+    "tier_level": 1,
+    "department": "Library"
+  },
+  {
+    "question": "What is the process for requesting disability accommodations?",
+    "expected_chunk_ids": [
+      "21"
+    ],
+    "category": "Campus Services",
+    "tier_level": 1,
+    "department": "Disability Services"
+  },
+  {
+    "question": "How many credits are required to graduate with a bachelor's degree?",
+    "expected_chunk_ids": [
+      "27"
+    ],
+    "category": "Academic Policies",
+    "tier_level": 1,
+    "department": "Registrar"
+  },
+  {
+    "question": "What is the policy on late assignment submissions?",
+    "expected_chunk_ids": [
+      "14"
+    ],
+    "category": "Academic Policies",
+    "tier_level": 1,
+    "department": "Academic Affairs"
+  },
+  {
+    "question": "What are the requirements for declaring a minor?",
+    "expected_chunk_ids": [
+      "17"
+    ],
+    "category": "Academic Policies",
+    "tier_level": 1,
+    "department": "Registrar"
+  },
+  {
+    "question": "What is the policy on final exam scheduling conflicts?",
+    "expected_chunk_ids": [
+      "10"
+    ],
+    "category": "Examinations",
+    "tier_level": 1,
+    "department": "Registrar"
+  },
+  {
+    "question": "What is the policy on academic probation?",
+    "expected_chunk_ids": [
+      "4",
+      "5"
+    ],
+    "category": "Academic Policies",
+    "tier_level": 1,
+    "department": "Academic Affairs"
+  }
+]
