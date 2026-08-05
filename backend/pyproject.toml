@@ -1,0 +1,157 @@
+[project]
+name = "campusatlas-backend"
+version = "0.1.0"
+description = "CampusAtlas — Administrative Intelligence API (Phase 1 foundation)"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "Proprietary" }
+
+# Phase 1-3A dependencies. No Docling / OCR / embedding / reranker / LLM
+# libraries yet — those arrive with their respective later phases so the
+# dependency surface stays honest about what actually runs today. Phase 3A adds
+# MinIO (object storage), ARQ (background job queue), and filetype (content-
+# based file-type sniffing for upload validation — pure Python, no native
+# libmagic dependency, so it runs unmodified on Windows dev machines).
+dependencies = [
+    "fastapi>=0.115,<1.0",
+    "uvicorn[standard]>=0.32,<1.0",
+    "python-multipart>=0.0.12,<1.0",
+    "pydantic>=2.9,<3.0",
+    "pydantic-settings>=2.5,<3.0",
+    "sqlalchemy[asyncio]>=2.0.35,<3.0",
+    "asyncpg>=0.30,<1.0",
+    "alembic>=1.13,<2.0",
+    "redis>=5.1,<6.0",
+    "arq>=0.26,<1.0",
+    "minio>=7.2,<8.0",
+    "filetype>=1.2,<2.0",
+    "python-json-logger>=2.0,<4.0",
+    "pgvector>=0.3,<1.0",
+]
+
+[project.optional-dependencies]
+# Document parsing (Phase 3B). Heavy (Docling pulls an ML stack) — installed
+# only in the worker image and for local validation, never in the API process.
+parsing = [
+    "docling>=2.0,<3.0",
+]
+# Semantic indexing (Phase 4). Heavy (BGE-M3 pulls torch) — installed only in
+# the worker image, never in the API process. See ADR-006.
+embedding = [
+    "FlagEmbedding>=1.2,<2.0",
+]
+# Grounded generation (Phase 8). The LLM is reached over HTTP (OpenAI-compatible
+# APIs, Ollama, vLLM, OpenRouter), so only an async HTTP client is needed — no
+# heavy ML stack. Installed in the API process when generation is enabled. See
+# ADR-010. `httpx` is also in `dev` for the test client.
+generation = [
+    "httpx>=0.27,<1.0",
+]
+dev = [
+    "ruff>=0.7,<1.0",
+    "black>=24.10,<25.0",
+    "mypy>=1.13,<2.0",
+    "pytest>=8.3,<9.0",
+    "pytest-asyncio>=0.24,<1.0",
+    "pytest-cov>=6.0,<7.0",
+    "httpx>=0.27,<1.0",
+    "aiosqlite>=0.20,<1.0",
+    "pre-commit>=4.0,<5.0",
+    # Lightweight Docling types (no ML). Lets the parser-adapter mapping be
+    # unit-tested in CI without installing the full Docling stack; the
+    # heavy end-to-end parse test skips unless the `parsing` extra is present.
+    "docling-core>=2.0,<3.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+# ---------------------------------------------------------------------------
+# Ruff — linting + import sorting
+# ---------------------------------------------------------------------------
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["app", "tests"]
+extend-exclude = ["alembic/versions"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+    "C4",  # comprehensions
+    "SIM", # simplify
+    "ASYNC", # async pitfalls
+]
+ignore = [
+    "E501", # line length handled by black
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["B008"]  # FastAPI dependency defaults in fixtures
+
+# ---------------------------------------------------------------------------
+# Black — formatting
+# ---------------------------------------------------------------------------
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+
+# ---------------------------------------------------------------------------
+# Mypy — static typing (strict-ish, pragmatic for a young codebase)
+# ---------------------------------------------------------------------------
+[tool.mypy]
+python_version = "3.12"
+plugins = ["pydantic.mypy"]
+warn_unused_configs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+no_implicit_optional = true
+strict_equality = true
+exclude = ["alembic/versions/"]
+
+[[tool.mypy.overrides]]
+# No published type stubs / py.typed marker (Phase 3A content-sniffing dep).
+module = "filetype.*"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+# BGE-M3 runtime (Phase 4 `embedding` extra). Ships no py.typed marker; it is
+# reached only through the lazily-imported BGEM3Provider adapter.
+module = "FlagEmbedding.*"
+ignore_missing_imports = true
+
+# ---------------------------------------------------------------------------
+# Pytest
+# ---------------------------------------------------------------------------
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = "-ra -q"
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+# ---------------------------------------------------------------------------
+# Coverage — run with COVERAGE_CORE=sysmon for accurate async measurement.
+# ---------------------------------------------------------------------------
+[tool.coverage.run]
+source = ["app"]
+branch = false
+
+[tool.coverage.report]
+show_missing = true
+exclude_lines = [
+    "pragma: no cover",
+    "if TYPE_CHECKING:",
+    "raise NotImplementedError",
+    "\\.\\.\\.",
+]

@@ -1,0 +1,57 @@
+# Pre-commit hooks — run `pre-commit install` once, then hooks run on git commit.
+# Backend (ruff/black/mypy) and frontend (prettier) quality gates mirror CI so
+# problems are caught before they reach a pull request.
+minimum_pre_commit_version: "3.5.0"
+
+repos:
+  # --- Generic hygiene ---
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-added-large-files
+      - id: check-merge-conflict
+      - id: check-toml
+
+  # --- Backend: ruff (lint + import sort) ---
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.7.4
+    hooks:
+      - id: ruff
+        name: ruff (backend)
+        args: [--fix]
+        files: ^backend/
+
+  # --- Backend: black (format) ---
+  - repo: https://github.com/psf/black
+    rev: 24.10.0
+    hooks:
+      - id: black
+        name: black (backend)
+        files: ^backend/
+
+  # --- Backend: mypy (types) ---
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v1.13.0
+    hooks:
+      - id: mypy
+        name: mypy (backend/app)
+        files: ^backend/app/
+        args: [--config-file, backend/pyproject.toml]
+        additional_dependencies:
+          - pydantic>=2.9
+          - pydantic-settings>=2.5
+          - sqlalchemy[asyncio]>=2.0.35
+          - fastapi>=0.115
+          - redis>=5.1
+
+  # --- Frontend: prettier (format check) ---
+  - repo: https://github.com/pre-commit/mirrors-prettier
+    rev: v4.0.0-alpha.8
+    hooks:
+      - id: prettier
+        name: prettier (frontend)
+        files: ^frontend/
+        types_or: [ts, tsx, javascript, jsx, css, json, markdown]

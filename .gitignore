@@ -1,0 +1,49 @@
+# ---------------------------------------------------------------------------
+# CampusAtlas — root .gitignore
+# Sourced from GitHub's official Python and Node templates, trimmed to what
+# this repo actually produces.
+# ---------------------------------------------------------------------------
+
+# --- Secrets / local environment ---
+.env
+.env.*
+!.env.example
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.tox/
+
+# --- Node / Next.js ---
+node_modules/
+.next/
+out/
+next-env.d.ts
+.turbo/
+*.tsbuildinfo
+
+# --- Editors / OS ---
+.idea/
+.vscode/
+!.vscode/extensions.json
+*.swp
+.DS_Store
+Thumbs.db
+
+# --- Docker / data volumes (if bind-mounted locally) ---
+.data/

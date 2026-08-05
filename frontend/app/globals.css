@@ -1,0 +1,286 @@
+@import "tailwindcss";
+
+/* =============================================================================
+   CampusAtlas — Ledger design language · global tokens (Phase 13)
+   Three-tier tokens: primitives → semantic (theme-aware) → Tailwind theme map.
+   Dark mode is class-based (next-themes attribute="class") and tuned
+   independently, never inverted. See docs/frontend/FRONTEND_DESIGN_SYSTEM_SPECIFICATION.md
+   ============================================================================= */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---- Tier 1: primitives (raw, no meaning) --------------------------------- */
+:root {
+  --blue-50: #f1f5fd;
+  --blue-100: #e4ecfc;
+  --blue-600: #2563eb;
+  --blue-700: #1d4ed8;
+  --green-100: #dcfce7;
+  --green-700: #15803d;
+  --amber-100: #fef3c7;
+  --amber-600: #d97706;
+  --amber-700: #b45309;
+  --red-100: #fee2e2;
+  --red-700: #b91c1c;
+  --slate-50: #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-200: #e2e8f0;
+  --slate-300: #cbd5e1;
+  --slate-500: #64748b;
+  --slate-600: #475569;
+  --paper: #fcfcfb;
+  --ink: #111418;
+}
+
+/* ---- Tier 2: semantic (light) --------------------------------------------- */
+:root {
+  --color-page: var(--paper);
+  --color-surface: #ffffff;
+  --color-surface-sunken: var(--slate-50);
+  --color-surface-hover: var(--slate-100);
+
+  --color-fg: var(--ink);
+  --color-fg-muted: var(--slate-600);
+  --color-fg-subtle: var(--slate-500);
+  --color-fg-on-accent: #ffffff;
+
+  --color-line: var(--slate-200);
+  --color-line-strong: var(--slate-300);
+
+  --color-accent: var(--blue-600);
+  --color-accent-hover: var(--blue-700);
+  --color-accent-weak: var(--blue-50);
+  --color-ring: var(--blue-600);
+
+  --color-status-active: var(--green-700);
+  --color-status-active-bg: var(--green-100);
+  --color-status-superseded: var(--amber-700);
+  --color-status-superseded-bg: var(--amber-100);
+  --color-status-retired: var(--slate-600);
+  --color-status-retired-bg: var(--slate-200);
+  --color-status-draft: var(--blue-700);
+  --color-status-draft-bg: var(--blue-50);
+
+  --color-success: var(--green-700);
+  --color-success-bg: var(--green-100);
+  --color-warning: var(--amber-700);
+  --color-warning-bg: var(--amber-100);
+  --color-danger: var(--red-700);
+  --color-danger-bg: var(--red-100);
+  --color-info: var(--blue-700);
+  --color-info-bg: var(--blue-50);
+
+  --color-grounded: var(--slate-300);
+  --color-ungrounded: var(--amber-600);
+
+  --color-scrim: rgb(15 23 42 / 0.45);
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+}
+
+/* ---- Tier 2: semantic (dark) — independently tuned tonal system ------------ */
+.dark {
+  --color-page: #0c0e12;
+  --color-surface: #14171d;
+  --color-surface-sunken: #0f1216;
+  --color-surface-hover: #1b1f26;
+
+  --color-fg: #edeff2;
+  --color-fg-muted: #a6aebb;
+  --color-fg-subtle: #7e8695;
+  --color-fg-on-accent: #ffffff;
+
+  --color-line: #262b33;
+  --color-line-strong: #333a44;
+
+  --color-accent: #6ba1ff;
+  --color-accent-hover: #8bb6ff;
+  --color-accent-weak: #16213a;
+  --color-ring: #6ba1ff;
+
+  --color-status-active: #57d08a;
+  --color-status-active-bg: #12291d;
+  --color-status-superseded: #e7b45b;
+  --color-status-superseded-bg: #2c2312;
+  --color-status-retired: #9aa3b0;
+  --color-status-retired-bg: #23272e;
+  --color-status-draft: #7fb0ff;
+  --color-status-draft-bg: #16213a;
+
+  --color-success: #57d08a;
+  --color-success-bg: #12291d;
+  --color-warning: #e7b45b;
+  --color-warning-bg: #2c2312;
+  --color-danger: #f0817c;
+  --color-danger-bg: #2e1614;
+  --color-info: #7fb0ff;
+  --color-info-bg: #16213a;
+
+  --color-grounded: #3a424e;
+  --color-ungrounded: #e7b45b;
+
+  --color-scrim: rgb(0 0 0 / 0.6);
+}
+
+/* ---- Tier 3: Tailwind theme map (utilities resolve to semantic tokens) ----- */
+@theme inline {
+  --color-page: var(--color-page);
+  --color-surface: var(--color-surface);
+  --color-surface-sunken: var(--color-surface-sunken);
+  --color-surface-hover: var(--color-surface-hover);
+  --color-fg: var(--color-fg);
+  --color-fg-muted: var(--color-fg-muted);
+  --color-fg-subtle: var(--color-fg-subtle);
+  --color-fg-on-accent: var(--color-fg-on-accent);
+  --color-line: var(--color-line);
+  --color-line-strong: var(--color-line-strong);
+  --color-accent: var(--color-accent);
+  --color-accent-hover: var(--color-accent-hover);
+  --color-accent-weak: var(--color-accent-weak);
+  --color-ring: var(--color-ring);
+  --color-status-active: var(--color-status-active);
+  --color-status-active-bg: var(--color-status-active-bg);
+  --color-status-superseded: var(--color-status-superseded);
+  --color-status-superseded-bg: var(--color-status-superseded-bg);
+  --color-status-retired: var(--color-status-retired);
+  --color-status-retired-bg: var(--color-status-retired-bg);
+  --color-status-draft: var(--color-status-draft);
+  --color-status-draft-bg: var(--color-status-draft-bg);
+  --color-success: var(--color-success);
+  --color-success-bg: var(--color-success-bg);
+  --color-warning: var(--color-warning);
+  --color-warning-bg: var(--color-warning-bg);
+  --color-danger: var(--color-danger);
+  --color-danger-bg: var(--color-danger-bg);
+  --color-info: var(--color-info);
+  --color-info-bg: var(--color-info-bg);
+  --color-grounded: var(--color-grounded);
+  --color-ungrounded: var(--color-ungrounded);
+
+  --font-sans: var(--font-atkinson), system-ui, sans-serif;
+  --font-record: var(--font-crimson), Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+
+  --text-answer: 1.125rem;
+  --text-answer--line-height: 1.6;
+}
+
+/* ---- Base layer ----------------------------------------------------------- */
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-page);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Single, unmistakable focus treatment (keyboard only). */
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  ::selection {
+    background-color: var(--color-accent-weak);
+    color: var(--color-fg);
+  }
+
+  /* Respect reduced motion at the platform level as a safety net. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Utility: the measured reading column (never exceeds ~68ch). */
+@utility measure {
+  max-width: 68ch;
+}
+
+/* ---- Overlay motion (Ledger: causal + spatial only, reduced-motion safe) ---- */
+@keyframes ca-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ca-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes ca-zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+@keyframes ca-zoom-out {
+  to {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+@keyframes ca-slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes ca-slide-out-right {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.ca-overlay[data-state="open"] {
+  animation: ca-fade-in 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ca-overlay[data-state="closed"] {
+  animation: ca-fade-out 110ms cubic-bezier(0.4, 0, 1, 1);
+}
+.ca-dialog[data-state="open"] {
+  animation: ca-zoom-in 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ca-dialog[data-state="closed"] {
+  animation: ca-zoom-out 150ms cubic-bezier(0.4, 0, 1, 1);
+}
+.ca-sheet[data-state="open"] {
+  animation: ca-slide-in-right 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ca-sheet[data-state="closed"] {
+  animation: ca-slide-out-right 180ms cubic-bezier(0.4, 0, 1, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ca-overlay,
+  .ca-dialog,
+  .ca-sheet {
+    animation-duration: 0.01ms !important;
+  }
+}

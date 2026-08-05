@@ -1,0 +1,149 @@
+# CampusAtlas — production stack (Phase 11).
+#
+# Overlay for production: pinned images, resource limits, restart policies,
+# read-only root filesystems, non-root users, health checks, and a Caddy reverse
+# proxy terminating TLS (HTTPS-only, HTTP/2, HSTS, gzip). Secrets are injected
+# from the environment / a secret manager — NEVER committed. Bring up with:
+#
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+#
+# The AI backend is unchanged (rule #1); this only operates it.
+
+x-restart: &restart
+  restart: unless-stopped
+
+x-logging: &logging
+  logging:
+    driver: json-file
+    options: { max-size: "10m", max-file: "5" }
+
+services:
+  proxy:
+    <<: [*restart, *logging]
+    image: caddy:2.8-alpine
+    depends_on: [api]
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    deploy:
+      resources:
+        limits: { cpus: "0.50", memory: 128M }
+
+  api:
+    <<: [*restart, *logging]
+    image: campusatlas-backend:${IMAGE_TAG:-latest}
+    build:
+      context: ./backend
+      args: { PIP_INSTALL_TARGET: ".[generation]" }
+    env_file: [.env]
+    environment:
+      APP_ENV: production
+      APP_DEBUG: "false"
+      LOG_JSON: "true"
+      BUILD_SHA: ${BUILD_SHA:-}
+      BUILD_TIME: ${BUILD_TIME:-}
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      minio: { condition: service_healthy }
+    read_only: true
+    tmpfs: ["/tmp"]
+    user: "app"
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    stop_grace_period: 30s
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/health/live').status==200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 25s
+    deploy:
+      replicas: ${API_REPLICAS:-2}      # horizontal scaling (brief §1)
+      resources:
+        limits: { cpus: "2.0", memory: 2G }
+        reservations: { cpus: "0.5", memory: 512M }
+
+  worker:
+    <<: [*restart, *logging]
+    image: campusatlas-worker:${IMAGE_TAG:-latest}
+    build:
+      context: ./backend
+      args: { PIP_INSTALL_TARGET: ".[parsing,embedding]" }
+    command: ["arq", "app.workers.settings.WorkerSettings"]
+    env_file: [.env]
+    environment:
+      APP_ENV: production
+      LOG_JSON: "true"
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      minio: { condition: service_healthy }
+    read_only: true
+    tmpfs: ["/tmp"]
+    user: "app"
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    stop_grace_period: 30s
+    deploy:
+      replicas: ${WORKER_REPLICAS:-2}
+      resources:
+        limits: { cpus: "2.0", memory: 4G }
+
+  postgres:
+    <<: [*restart, *logging]
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?set in secrets}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in secrets}
+      POSTGRES_DB: ${POSTGRES_DB:-campusatlas}
+    volumes: ["pg_data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    security_opt: ["no-new-privileges:true"]
+    deploy:
+      resources:
+        limits: { cpus: "2.0", memory: 4G }
+
+  redis:
+    <<: [*restart, *logging]
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "512mb", "--maxmemory-policy", "noeviction"]
+    volumes: ["redis_data:/data"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    security_opt: ["no-new-privileges:true"]
+
+  minio:
+    <<: [*restart, *logging]
+    image: minio/minio:RELEASE.2024-08-17T01-24-54Z
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ACCESS_KEY:?set in secrets}
+      MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY:?set in secrets}
+    volumes: ["minio_data:/data"]
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  pg_data:
+  redis_data:
+  minio_data:
+  caddy_data:
+  caddy_config:

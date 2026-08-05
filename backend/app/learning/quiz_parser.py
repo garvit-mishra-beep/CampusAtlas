@@ -1,0 +1,105 @@
+"""Parse the LLM's JSON output into typed intermediate questions.
+
+Tolerant of the usual model quirks (markdown fences, leading prose) but never
+lenient about correctness: an item missing a prompt, answer, or explanation is
+dropped here, and everything else is validated downstream. Parsing failure yields
+an empty list, never a fabricated question.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from dataclasses import dataclass, field
+from typing import Any
+
+from app.learning.types import BloomLevel, QuestionType, QuizOption
+
+_MARKER = re.compile(r"\[(\d{1,3})\]")
+
+
+@dataclass(frozen=True, slots=True)
+class ParsedQuestion:
+    type: QuestionType
+    prompt: str
+    correct_answer: str
+    explanation: str
+    bloom: BloomLevel
+    cited_markers: list[int]
+    options: list[QuizOption] = field(default_factory=list)
+    learning_objective: str | None = None
+
+
+def _extract_json_array(text: str) -> Any:
+    cleaned = text.strip()
+    # Strip a ```json … ``` fence if present.
+    fence = re.search(r"```(?:json)?\s*(.*?)```", cleaned, re.DOTALL)
+    if fence:
+        cleaned = fence.group(1).strip()
+    # Prefer an explicit array; fall back to an object with a "questions" key.
+    start = cleaned.find("[")
+    end = cleaned.rfind("]")
+    if start != -1 and end > start:
+        try:
+            return json.loads(cleaned[start : end + 1])
+        except json.JSONDecodeError:
+            pass
+    try:
+        obj = json.loads(cleaned)
+    except json.JSONDecodeError:
+        return None
+    if isinstance(obj, dict) and isinstance(obj.get("questions"), list):
+        return obj["questions"]
+    return obj
+
+
+def _coerce_options(raw: Any) -> list[QuizOption]:
+    options: list[QuizOption] = []
+    if isinstance(raw, list):
+        for i, opt in enumerate(raw):
+            if isinstance(opt, dict) and opt.get("text"):
+                oid = str(opt.get("id") or chr(ord("a") + i))
+                options.append(QuizOption(id=oid, text=str(opt["text"]).strip()))
+    return options
+
+
+def _bloom(value: Any) -> BloomLevel:
+    try:
+        return BloomLevel(str(value).lower())
+    except ValueError:
+        return BloomLevel.UNDERSTAND
+
+
+def parse_quiz_questions(text: str) -> list[ParsedQuestion]:
+    data = _extract_json_array(text)
+    if not isinstance(data, list):
+        return []
+
+    questions: list[ParsedQuestion] = []
+    for item in data:
+        if not isinstance(item, dict):
+            continue
+        prompt = str(item.get("prompt", "")).strip()
+        answer = str(item.get("correct_answer", "")).strip()
+        explanation = str(item.get("explanation", "")).strip()
+        if not (prompt and answer and explanation):
+            continue
+        try:
+            qtype = QuestionType(str(item.get("type", "")).lower())
+        except ValueError:
+            continue
+        markers = sorted({int(m) for m in _MARKER.findall(explanation)})
+        objective = item.get("learning_objective")
+        questions.append(
+            ParsedQuestion(
+                type=qtype,
+                prompt=prompt,
+                correct_answer=answer,
+                explanation=explanation,
+                bloom=_bloom(item.get("bloom")),
+                cited_markers=markers,
+                options=_coerce_options(item.get("options")),
+                learning_objective=str(objective).strip() if objective else None,
+            )
+        )
+    return questions

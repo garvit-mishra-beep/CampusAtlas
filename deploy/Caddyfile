@@ -1,0 +1,55 @@
+# CampusAtlas — production reverse proxy (Phase 11 brief §3, §4).
+#
+# Caddy gives us HTTPS-by-default with automatic certificate issuance & renewal
+# (ACME), TLS 1.3, HTTP/2, gzip, OCSP stapling, and streaming — no insecure
+# defaults. Application-level security headers come from the API middleware; the
+# proxy adds transport-level HSTS and strips server identification.
+#
+# Set the domain + email via env (CADDY_DOMAIN, CADDY_ACME_EMAIL).
+
+{
+	email {$CADDY_ACME_EMAIL}
+	servers {
+		protocols h1 h2         # HTTP/1.1 + HTTP/2 (h3 optional)
+	}
+}
+
+{$CADDY_DOMAIN} {
+	# --- TLS: 1.3 preferred, modern ciphers, automatic renewal + OCSP stapling.
+	tls {
+		protocols tls1.2 tls1.3
+	}
+
+	# --- Compression.
+	encode gzip zstd
+
+	# --- Transport security headers (app adds CSP/X-Frame-Options/etc.).
+	header {
+		Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+		-Server
+		-X-Powered-By
+	}
+
+	# --- Coarse edge rate limit (the app enforces per-route limits too).
+	# (Caddy rate_limit is via a plugin; the API middleware is the source of truth.)
+
+	# --- Health checks bypass buffering; streaming (chat) is not buffered.
+	@stream path /api/v1/chat/stream
+	reverse_proxy @stream api:8000 {
+		flush_interval -1
+	}
+
+	# --- Everything else: buffered reverse proxy to the API, upstream health check.
+	reverse_proxy api:8000 {
+		health_uri /health/ready
+		health_interval 15s
+		health_timeout 5s
+		header_up X-Forwarded-For {remote_host}
+		header_up X-Forwarded-Proto {scheme}
+	}
+
+	# --- Reject oversized bodies at the edge (defense in depth; app also limits).
+	request_body {
+		max_size 128MB
+	}
+}
