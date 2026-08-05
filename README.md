@@ -16,6 +16,7 @@
   <a href="https://postgresql.org"><img src="https://img.shields.io/badge/PostgreSQL-16-316192.svg?style=flat&logo=postgresql&logoColor=white" alt="PostgreSQL" /></a>
   <a href="https://docker.com"><img src="https://img.shields.io/badge/Docker-ready-2496ED.svg?style=flat&logo=docker&logoColor=white" alt="Docker Support" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" /></a>
+  <a href="https://github.com/garvit-mishra-beep/CampusAtlas"><img src="https://img.shields.io/badge/status-in%20development-orange.svg" alt="Development Stage" /></a>
   <a href="https://github.com/garvit-mishra-beep/CampusAtlas"><img src="https://img.shields.io/badge/Open%20Source-%E2%9D%A4-red.svg" alt="Open Source" /></a>
 </p>
 
@@ -25,7 +26,7 @@ CampusAtlas is a retrieval-first, governed academic intelligence platform that p
 
 Unlike traditional open-ended AI models, CampusAtlas is designed to prevent hallucinations by extracting information **exclusively** from active, verified institutional documents, completely bypassing model memory speculation.
 
-> **Status: Phase 1 — Foundation.** This repository currently contains the production-grade project foundation only. The core web server, database migrations, configuration systems, caching layers, and front-end wrappers are implemented. Later phases will introduce the document parsing, embedding pipelines, rerankers, and large language model generation engines.
+> **Status: Development Stage (Phase 1 — Foundation).** This repository is currently in the active development stage and contains the production-grade project foundation. The core web server, database migrations, configuration systems, caching layers, and front-end wrappers are implemented. Later phases will introduce the document parsing, embedding pipelines, rerankers, and large language model generation engines.
 
 ---
 
